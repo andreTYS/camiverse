@@ -1,956 +1,367 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="rose">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CamiVerse 🌸</title>
+<title>CamiVerse — K-Drama, Anime &amp; K-Pop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap">
 <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
-
 <style>
-/* ══ THEMES ══════════════════════════════════════════ */
-:root, [data-theme="rose"] {
-  --accent:   #E0408A;
-  --accent2:  #C084FC;
-  --accent3:  #2DD4BF;
-  --glow:     rgba(224,64,138,.35);
-  --glow2:    rgba(192,132,252,.2);
-}
-[data-theme="violet"] {
-  --accent:   #8B5CF6;
-  --accent2:  #EC4899;
-  --accent3:  #38BDF8;
-  --glow:     rgba(139,92,246,.35);
-  --glow2:    rgba(236,72,153,.2);
-}
-[data-theme="teal"] {
-  --accent:   #14B8A6;
-  --accent2:  #6366F1;
-  --accent3:  #F59E0B;
-  --glow:     rgba(20,184,166,.35);
-  --glow2:    rgba(99,102,241,.2);
-}
-[data-theme="gold"] {
-  --accent:   #F59E0B;
-  --accent2:  #EF4444;
-  --accent3:  #10B981;
-  --glow:     rgba(245,158,11,.35);
-  --glow2:    rgba(239,68,68,.2);
-}
-
-/* ══ BASE ════════════════════════════════════════════ */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: #0A080F;
-  color: #F0EAF8;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
-
-/* ══ THEME SWITCHER ══ */
-.theme-switcher {
-  position: fixed;
-  top: 16px; right: 16px;
-  z-index: 100;
-  display: flex;
-  gap: 6px;
-  background: rgba(255,255,255,.07);
-  backdrop-filter: blur(12px);
-  padding: 6px;
-  border-radius: 50px;
-  border: 1px solid rgba(255,255,255,.1);
-}
-.theme-dot {
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: transform .2s, border-color .2s;
-}
-.theme-dot:hover { transform: scale(1.2); }
-.theme-dot.active { border-color: white; transform: scale(1.15); }
-.td-rose  { background: linear-gradient(135deg, #E0408A, #C084FC); }
-.td-violet{ background: linear-gradient(135deg, #8B5CF6, #EC4899); }
-.td-teal  { background: linear-gradient(135deg, #14B8A6, #6366F1); }
-.td-gold  { background: linear-gradient(135deg, #F59E0B, #EF4444); }
-
-/* ══ PETALS ══ */
-.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-.petal { position: absolute; opacity: 0; animation: petalFall linear infinite; font-size: 16px; }
-@keyframes petalFall {
-  0%   { opacity:0; transform: translateY(-20px) rotate(0deg); }
-  8%   { opacity:.6; }
-  92%  { opacity:.3; }
-  100% { opacity:0; transform: translateY(105vh) rotate(540deg); }
-}
-
-/* ══ HERO ════════════════════════════════════════════ */
-.hero {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding: 80px 20px 60px;
-  text-align: center;
-  overflow: hidden;
-}
-.hero-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 65% 55% at 15% 95%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 45% at 85% 8%,  color-mix(in srgb, var(--accent2) 16%, transparent) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 40% at 55% 65%, color-mix(in srgb, var(--accent3) 8%, transparent) 0%, transparent 50%);
-  transition: background .6s;
-}
-
-/* Avatar */
-.avatar-wrap { position: relative; display: inline-block; margin-bottom: 24px; }
-.avatar-ring {
-  position: absolute; inset: -5px; border-radius: 50%;
-  background: conic-gradient(var(--accent), var(--accent2), var(--accent3), var(--accent));
-  animation: spinRing 5s linear infinite;
-  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px));
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 3px));
-}
-@keyframes spinRing { to { transform: rotate(360deg); } }
-.avatar-circle {
-  width: 136px; height: 136px; border-radius: 50%;
-  background: linear-gradient(135deg, #2D1B40, #110A1E);
-  position: relative; z-index: 1; overflow: hidden;
-  box-shadow: 0 0 50px var(--glow), 0 0 100px var(--glow2);
-  transition: box-shadow .5s;
-}
-.orb { position: absolute; border-radius: 50%; animation: orbFloat ease-in-out infinite; }
-.orb.o1 { width:9px;height:9px; background:var(--accent);   top:4px; right:22px; animation-duration:3.5s; }
-.orb.o2 { width:7px;height:7px; background:var(--accent2);  bottom:8px; left:8px; animation-duration:4.2s; animation-delay:.8s; }
-.orb.o3 { width:6px;height:6px; background:var(--accent3);  top:18px; left:4px;  animation-duration:3.8s; animation-delay:.4s; }
-@keyframes orbFloat { 0%,100%{transform:scale(1) translateY(0);opacity:.8;} 50%{transform:scale(1.5) translateY(-5px);opacity:1;} }
-
-/* Bunny character — beside avatar */
-.bunny-wrap {
-  position: absolute;
-  right: -88px; bottom: -10px;
-  animation: bunnyBob 3s ease-in-out infinite;
-  z-index: 2;
-}
-@keyframes bunnyBob { 0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-6px) rotate(3deg);} }
-
-/* Hero text */
-.hero-name {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(40px,11vw,62px);
-  font-weight: 900;
-  letter-spacing: -2.5px;
-  line-height: .95;
-  margin-bottom: 12px;
-}
-.hero-name .hi { font-size: .45em; font-weight: 400; color: rgba(240,234,248,.5); display: block; letter-spacing: 3px; margin-bottom: 8px; text-transform: uppercase; }
-.hero-name .c1 { color: var(--accent); }
-.hero-name .c2 { color: var(--accent2); }
-
-.hero-bio { font-size: 15px; color: rgba(240,234,248,.55); max-width: 310px; line-height: 1.7; margin: 0 auto 26px; }
-.hero-bio b { color: #F0EAF8; font-weight: 600; }
-
-.tags { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 32px; }
-.tag {
-  display: flex; align-items: center; gap: 5px;
-  padding: 5px 12px; border-radius: 50px;
-  font-size: 11px; font-weight: 700; letter-spacing: .3px;
-  border: 1px solid; transition: transform .2s;
-}
-.tag:hover { transform: translateY(-2px); }
-.tag svg { width: 12px; height: 12px; }
-
-.cta-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.btn-main {
-  display: flex; align-items: center; gap: 8px;
-  padding: 13px 26px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  border-radius: 50px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 14px; font-weight: 700;
-  box-shadow: 0 8px 28px var(--glow);
-  cursor: pointer; transition: transform .15s, box-shadow .15s;
-}
-.btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 36px var(--glow); }
-.btn-main svg { width: 16px; height: 16px; }
-.btn-sec {
-  display: flex; align-items: center; gap: 8px;
-  padding: 13px 26px; border-radius: 50px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 14px; font-weight: 600;
-  border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  color: var(--accent); cursor: pointer; transition: background .15s;
-}
-.btn-sec:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.btn-sec svg { width: 16px; height: 16px; }
-
-.scroll-cue {
-  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(240,234,248,.3);
-  animation: scrollBounce 2s ease-in-out infinite;
-}
-.scroll-cue svg { width: 18px; height: 18px; }
-@keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(5px);} }
-
-/* ══ SHARED SECTION ══ */
-.wrap { max-width: 540px; margin: 0 auto; padding: 0 20px; }
-.eyebrow {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 10px; font-weight: 800; letter-spacing: 3px;
-  text-transform: uppercase; margin-bottom: 6px;
-  display: flex; align-items: center; gap: 6px;
-}
-.eyebrow svg { width: 12px; height: 12px; }
-.sec-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(22px,6vw,30px); font-weight: 800;
-  letter-spacing: -1px; line-height: 1.1; margin-bottom: 20px;
-}
-
-/* ══ QUOTE ══ */
-.quote-block {
-  margin: 0 auto 48px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 20px; padding: 22px;
-  position: relative; overflow: hidden;
-}
-.quote-block::before {
-  content: '"';
-  position: absolute; top: 10px; right: 18px;
-  font-size: 60px; color: var(--accent); opacity: .12; font-family: serif; line-height: 1;
-}
-.q-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.q-av { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent); overflow: hidden; flex-shrink: 0; }
-.q-name { font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:700; }
-.q-role { font-size:11px; color:rgba(240,234,248,.4); }
-.q-text { font-size:14px; line-height:1.7; color:rgba(240,234,248,.8); font-style:italic; }
-.q-text b { color:var(--accent); font-style:normal; font-weight:600; }
-
-/* ══ REC GRID ══ */
-.rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 48px; }
-.rec-card {
-  border-radius: 18px; overflow: hidden;
-  position: relative; cursor: pointer;
-  transition: transform .25s, box-shadow .25s;
-  background: #12090F;
-}
-.rec-card:hover { transform: scale(1.03) translateY(-2px); box-shadow: 0 20px 40px rgba(0,0,0,.5); }
-.rec-cover {
-  aspect-ratio: .7; position: relative;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
-}
-.rec-cover-inner { position: absolute; inset: 0; }
-.rec-grad {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,.96) 0%, rgba(0,0,0,.3) 50%, transparent 100%);
-}
-.rec-top-badges { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-start; }
-.rec-badge {
-  padding: 3px 8px; border-radius: 8px; font-size: 8px; font-weight: 800;
-  letter-spacing: .5px; text-transform: uppercase;
-}
-.rec-fav { font-size: 15px; animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{transform:scale(1);} 40%{transform:scale(1.3);} }
-.rec-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px 10px 10px; }
-.rec-stars { display: flex; gap: 2px; margin-bottom: 4px; }
-.rec-stars svg { width: 9px; height: 9px; fill: #FBBF24; color: #FBBF24; }
-.rec-title { font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:800; line-height:1.2; margin-bottom:3px; }
-.rec-note { font-size:9px; color:rgba(255,255,255,.55); line-height:1.35; font-style:italic; }
-
-/* ══ MOOD ══ */
-.mood-sec { padding: 48px 0; }
-.mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-.mood-btn {
-  display: flex; flex-direction: column; align-items: center; gap: 7px;
-  padding: 14px 6px; border-radius: 16px;
-  background: rgba(255,255,255,.04); border: 1.5px solid rgba(255,255,255,.07);
-  cursor: pointer; transition: all .2s; font-family:'Inter',sans-serif;
-}
-.mood-btn:hover, .mood-btn.on {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  transform: translateY(-3px);
-}
-.mood-icon { width: 28px; height: 28px; }
-.mood-label { font-size: 10px; font-weight: 600; color: rgba(240,234,248,.5); }
-.mood-btn.on .mood-label { color: var(--accent); }
-.mood-result {
-  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
-  border-radius: 16px; padding: 16px; display: none; animation: fadeUp .35s;
-}
-.mood-result.show { display: block; }
-@keyframes fadeUp { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
-.mr-head { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(240,234,248,.4); margin-bottom:10px; }
-.mr-items { display:flex; flex-direction:column; gap:8px; }
-.mr-item {
-  display:flex; align-items:center; gap:10px;
-  padding:10px 12px; background:rgba(255,255,255,.04); border-radius:12px;
-}
-.mr-item-icon { width:20px; height:20px; flex-shrink:0; color:var(--accent); }
-.mr-item-title { font-size:12px; font-weight:700; }
-.mr-item-desc { font-size:10px; color:rgba(240,234,248,.45); margin-top:1px; }
-
-/* ══ FEATURES ══ */
-.feat-sec { padding: 0 0 48px; }
-.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.feat-card {
-  background: rgba(255,255,255,.04);
-  border: 1.5px solid rgba(255,255,255,.07);
-  border-radius: 18px; padding: 20px 16px;
-  display: flex; flex-direction: column; gap: 10px;
-  cursor: pointer; transition: all .2s;
-  text-decoration: none; color: inherit;
-}
-.feat-card:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); transform: translateY(-2px); }
-.feat-icon-wrap {
-  width: 44px; height: 44px; border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  color: var(--accent);
-}
-.feat-icon-wrap svg { width: 22px; height: 22px; }
-.feat-name { font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:800; }
-.feat-desc { font-size:11px; color:rgba(240,234,248,.45); line-height:1.5; }
-
-/* ══ CAMI AGREGA ══ */
-.add-sec { padding: 0 0 48px; }
-.add-form {
-  background: rgba(255,255,255,.04);
-  border: 1.5px solid rgba(255,255,255,.07);
-  border-radius: 20px; padding: 20px;
-  margin-bottom: 20px;
-}
-.add-form input, .add-form select, .add-form textarea {
-  width: 100%; background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
-  padding: 11px 14px; color: #F0EAF8;
-  font-family:'Inter',sans-serif; font-size:13px;
-  margin-bottom: 10px; outline: none;
-  transition: border-color .2s;
-}
-.add-form input:focus, .add-form select:focus, .add-form textarea:focus { border-color: var(--accent); }
-.add-form select option { background: #1A0F2E; }
-.add-form textarea { resize: none; height: 70px; }
-.add-btn {
-  width: 100%; padding: 13px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  border-radius: 12px; font-family:'Space Grotesk',sans-serif;
-  font-size: 14px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  cursor: pointer; border: none; color: white;
-  transition: opacity .2s;
-}
-.add-btn:hover { opacity: .88; }
-.add-btn svg { width: 16px; height: 16px; }
-.my-list { display: flex; flex-direction: column; gap: 10px; }
-.my-item {
-  display: flex; align-items: center; gap: 12px;
-  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
-  border-radius: 14px; padding: 12px 14px;
-  animation: fadeUp .3s;
-}
-.my-item-icon {
-  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center; font-size: 20px;
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-}
-.my-item-title { font-family:'Space Grotesk',sans-serif; font-size:13px; font-weight:700; }
-.my-item-meta { font-size:10px; color:rgba(240,234,248,.4); margin-top:2px; }
-.my-item-note { font-size:11px; color:rgba(240,234,248,.6); font-style:italic; margin-top:4px; }
-.my-del {
-  margin-left: auto; color: rgba(240,234,248,.25);
-  background: none; border: none; cursor: pointer; flex-shrink: 0;
-  transition: color .2s;
-}
-.my-del:hover { color: #EF4444; }
-.my-del svg { width: 16px; height: 16px; }
-.empty-list {
-  text-align: center; padding: 32px 20px;
-  color: rgba(240,234,248,.3); font-size: 13px; line-height: 1.6;
-}
-.empty-list svg { width: 36px; height: 36px; margin: 0 auto 10px; display: block; opacity: .3; }
-
-/* ══ FOOTER ══ */
-footer {
-  padding: 36px 20px;
-  text-align: center;
-  border-top: 1px solid rgba(255,255,255,.05);
-  max-width: 540px; margin: 0 auto;
-}
-.foot-logo { font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:900; letter-spacing:-1px; margin-bottom:8px; }
-.foot-logo span { color: var(--accent); }
-.foot-sub { font-size:12px; color:rgba(240,234,248,.35); line-height:1.7; }
-.foot-icons { display:flex; gap:14px; justify-content:center; margin-top:16px; }
-.foot-icons svg { width:18px; height:18px; color: rgba(240,234,248,.25); transition: color .2s; cursor:pointer; }
-.foot-icons svg:hover { color: var(--accent); }
+:root,[data-theme="light"]{--bg:#FEF7FB;--bg2:#FFF;--surface:#FFF0F7;--card:#FFF;--border:rgba(236,72,153,.12);--rose:#F472B6;--rose-soft:#FDE8F5;--lilac:#A78BFA;--teal:#2DD4BF;--gold:#FBBF24;--text:#1E0A2E;--text2:#6B4580;--muted:#A389B4;--shadow:rgba(220,100,160,.12);--shadow2:rgba(167,139,250,.08);--glow:rgba(244,114,182,.3);--cf:#FFF;--cs:rgba(244,114,182,.15);}
+[data-theme="dark"]{--bg:#0A080F;--bg2:#110818;--surface:#1C1028;--card:#160C22;--border:rgba(244,114,182,.14);--rose:#F472B6;--rose-soft:rgba(244,114,182,.12);--lilac:#C084FC;--teal:#2DD4BF;--gold:#FBBF24;--text:#F5EEF8;--text2:#C4A8D4;--muted:#7A5A8A;--shadow:rgba(0,0,0,.3);--shadow2:rgba(0,0,0,.2);--glow:rgba(244,114,182,.35);--cf:rgba(255,255,255,.04);--cs:rgba(244,114,182,.07);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;min-height:100vh;transition:background .4s,color .4s;}
+.tbtn{position:fixed;top:14px;right:14px;z-index:200;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px var(--shadow);transition:all .2s;color:var(--rose);}
+.tbtn:hover{transform:scale(1.1);}
+.tbtn svg{width:18px;height:18px;}
+[data-theme="dark"] .imoon{display:none;}
+[data-theme="light"] .isun{display:none;}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:80px 20px 60px;text-align:center;overflow:hidden;}
+.clouds{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.cloud{position:absolute;animation:cloudDrift linear infinite;}
+@keyframes cloudDrift{from{transform:translateX(-220px);}to{transform:translateX(calc(100vw + 220px));}}
+.hbg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 20% 90%,rgba(244,114,182,.13) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 80% 10%,rgba(167,139,250,.10) 0%,transparent 55%);}
+.avwrap{position:relative;display:inline-block;margin-bottom:22px;}
+.avring{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--rose),var(--lilac),var(--teal),var(--rose));animation:spinRing 5s linear infinite;mask:radial-gradient(farthest-side,transparent calc(100% - 3px),black calc(100% - 3px));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),black calc(100% - 3px));}
+@keyframes spinRing{to{transform:rotate(360deg);}}
+.avcircle{width:134px;height:134px;border-radius:50%;background:linear-gradient(135deg,#F9D6EE,#EDD6F9);position:relative;z-index:1;overflow:hidden;box-shadow:0 0 40px var(--glow),0 8px 32px var(--shadow);}
+[data-theme="dark"] .avcircle{background:linear-gradient(135deg,#2D1B40,#110A1E);}
+.orb{position:absolute;border-radius:50%;animation:orbFloat ease-in-out infinite;}
+.o1{width:9px;height:9px;background:var(--rose);top:4px;right:22px;animation-duration:3.5s;}
+.o2{width:7px;height:7px;background:var(--lilac);bottom:8px;left:8px;animation-duration:4.2s;animation-delay:.8s;}
+.o3{width:6px;height:6px;background:var(--teal);top:18px;left:4px;animation-duration:3.8s;animation-delay:.4s;}
+@keyframes orbFloat{0%,100%{transform:scale(1) translateY(0);opacity:.8;}50%{transform:scale(1.5) translateY(-5px);opacity:1;}}
+.bunwrap{position:absolute;right:-86px;bottom:-8px;animation:bunnyBob 3s ease-in-out infinite;z-index:2;}
+@keyframes bunnyBob{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-6px) rotate(3deg);}}
+.hname{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,10vw,58px);font-weight:900;letter-spacing:-2px;line-height:.95;margin-bottom:12px;}
+.hname .hi{font-size:.42em;font-weight:500;color:var(--muted);display:block;letter-spacing:3px;margin-bottom:8px;text-transform:uppercase;}
+.c1{color:var(--rose);}.c2{color:var(--lilac);}
+.hbio{font-size:15px;color:var(--text2);max-width:310px;line-height:1.75;margin:0 auto 26px;}
+.hbio b{color:var(--text);font-weight:700;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:30px;}
+.tag{display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.3px;border:1.5px solid;transition:transform .2s;}
+.tag:hover{transform:translateY(-2px);}
+.crow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.bmain{display:flex;align-items:center;gap:8px;padding:13px 26px;background:linear-gradient(135deg,var(--rose),var(--lilac));border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:white;box-shadow:0 8px 28px var(--glow);cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.bmain:hover{transform:translateY(-2px);box-shadow:0 14px 36px var(--glow);}
+.bmain svg{width:16px;height:16px;}
+.bsec{display:flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;border:1.5px solid var(--rose);color:var(--rose);cursor:pointer;background:var(--rose-soft);transition:background .15s;}
+.bsec:hover{background:rgba(244,114,182,.18);}
+.bsec svg{width:16px;height:16px;}
+.scue{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);animation:scueBounce 2s ease-in-out infinite;}
+.scue svg{width:18px;height:18px;}
+@keyframes scueBounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(5px);}}
+.wrap{max-width:540px;margin:0 auto;padding:0 20px;}
+.ey{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.ey svg{width:12px;height:12px;}
+.stit{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,6vw,30px);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:20px;}
+.sec{padding:56px 0 0;}
+/* Quote */
+.qblock{margin:0 auto 56px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;position:relative;overflow:hidden;box-shadow:0 4px 24px var(--shadow);}
+.qblock::before{content:'"';position:absolute;top:10px;right:18px;font-size:64px;color:var(--rose);opacity:.12;font-family:serif;line-height:1;}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.qav{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--rose);overflow:hidden;flex-shrink:0;}
+.qname{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;}
+.qrole{font-size:11px;color:var(--muted);}
+.qtxt{font-size:14px;line-height:1.75;color:var(--text2);font-style:italic;}
+.qtxt b{color:var(--rose);font-style:normal;font-weight:700;}
+/* Recs */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:56px;}
+.rcard{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;transition:transform .25s,box-shadow .25s;background:var(--card);box-shadow:0 4px 20px var(--shadow);}
+.rcard:hover{transform:scale(1.03) translateY(-3px);box-shadow:0 16px 40px var(--shadow);}
+.rcov{aspect-ratio:.7;position:relative;overflow:hidden;}
+.rcov-inner{position:absolute;inset:0;}
+.rgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.2) 55%,transparent 100%);}
+.rbadges{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;}
+.rbadge{padding:3px 8px;border-radius:8px;font-size:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;}
+.rfav{font-size:16px;animation:pulse 1.6s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(255,100,150,.5));}
+@keyframes pulse{0%,100%{transform:scale(1);}40%{transform:scale(1.3);}}
+.rinfo{position:absolute;bottom:0;left:0;right:0;padding:12px 10px 10px;}
+.rstars{display:flex;gap:2px;margin-bottom:4px;}
+.rstars svg{width:9px;height:9px;fill:#FBBF24;color:#FBBF24;}
+.rtit{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:800;line-height:1.2;margin-bottom:3px;color:white;}
+.rnote{font-size:9px;color:rgba(255,255,255,.6);line-height:1.4;font-style:italic;}
+/* Player */
+.psec{padding:0 0 56px;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:0 4px 24px var(--shadow);overflow:hidden;position:relative;}
+.pcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(244,114,182,.05) 0%,transparent 60%);pointer-events:none;}
+.pcover{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.part{width:60px;height:60px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,var(--rose),var(--lilac));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px var(--glow);}
+.part svg{width:26px;height:26px;color:white;}
+.pinfo{flex:1;min-width:0;}
+.ptrack{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pfrom{font-size:11px;color:var(--muted);margin-top:2px;}
+.pctrl{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.cbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:var(--surface);color:var(--text2);transition:all .2s;}
+.cbtn:hover{background:var(--rose-soft);color:var(--rose);}
+.cbtn svg{width:16px;height:16px;}
+.cplay{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lilac));display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;color:white;box-shadow:0 6px 20px var(--glow);transition:transform .15s,box-shadow .15s;}
+.cplay:hover{transform:scale(1.08);box-shadow:0 10px 28px var(--glow);}
+.cplay svg{width:22px;height:22px;}
+.pbar{width:100%;height:5px;background:var(--surface);border-radius:10px;appearance:none;-webkit-appearance:none;cursor:pointer;outline:none;}
+.pbar::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--rose);cursor:pointer;box-shadow:0 0 8px var(--glow);}
+.pbar::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--rose) 0%,var(--rose) var(--pct,0%),var(--surface) var(--pct,0%));}
+.ptimes{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px;}
+.tlist{display:flex;flex-direction:column;gap:5px;margin-top:16px;}
+.titem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .15s;}
+.titem:hover,.titem.active{background:var(--surface);}
+.tnum{width:20px;font-size:11px;color:var(--muted);text-align:center;flex-shrink:0;font-weight:600;}
+.titem.active .tnum{color:var(--rose);}
+.tname{flex:1;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tdur{font-size:10px;color:var(--muted);flex-shrink:0;}
+/* Mood */
+.msec{padding:0 0 56px;}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.mbtn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px;border-radius:16px;background:var(--card);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;box-shadow:0 2px 8px var(--shadow2);}
+.mbtn:hover,.mbtn.on{border-color:var(--rose);background:var(--rose-soft);transform:translateY(-3px);box-shadow:0 6px 20px var(--shadow);}
+.micon{width:28px;height:28px;color:var(--text2);}
+.mbtn.on .micon{color:var(--rose);}
+.mlbl{font-size:10px;font-weight:600;color:var(--muted);}
+.mbtn.on .mlbl{color:var(--rose);}
+.mres{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;display:none;animation:fadeUp .35s;box-shadow:0 4px 20px var(--shadow);}
+.mres.show{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.mrh{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.mritems{display:flex;flex-direction:column;gap:8px;}
+.mritem{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border-radius:12px;}
+.mritem-icon{width:20px;height:20px;flex-shrink:0;color:var(--rose);}
+.mritem-t{font-size:12px;font-weight:700;}
+.mritem-d{font-size:10px;color:var(--muted);margin-top:1px;}
+/* Feats */
+.fsec{padding:0 0 56px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fcard{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:20px 16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit;box-shadow:0 2px 12px var(--shadow2);}
+.fcard:hover{border-color:var(--rose);background:var(--rose-soft);transform:translateY(-2px);box-shadow:0 8px 28px var(--shadow);}
+.fiw{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--rose-soft);color:var(--rose);}
+.fiw svg{width:22px;height:22px;}
+.fn{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;}
+.fd{font-size:11px;color:var(--muted);line-height:1.5;}
+/* Lista */
+.asec{padding:0 0 56px;}
+.aform{background:var(--card);border:1.5px solid var(--border);border-radius:22px;padding:20px;margin-bottom:20px;box-shadow:0 4px 20px var(--shadow2);}
+.aform input,.aform select,.aform textarea{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;margin-bottom:10px;outline:none;transition:border-color .2s;}
+.aform input:focus,.aform select:focus,.aform textarea:focus{border-color:var(--rose);}
+.aform select option{background:var(--bg);}
+.aform textarea{resize:none;height:68px;}
+.abtn{width:100%;padding:13px;background:linear-gradient(135deg,var(--rose),var(--lilac));border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;color:white;box-shadow:0 6px 20px var(--glow);transition:opacity .2s,transform .15s;}
+.abtn:hover{opacity:.9;transform:translateY(-1px);}
+.abtn svg{width:16px;height:16px;}
+.mylist{display:flex;flex-direction:column;gap:10px;}
+.myitem{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;animation:fadeUp .3s;box-shadow:0 2px 10px var(--shadow2);}
+.myitem-ico{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--rose-soft);}
+.myitem-t{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:800;}
+.myitem-m{font-size:10px;color:var(--muted);margin-top:2px;}
+.myitem-n{font-size:11px;color:var(--text2);font-style:italic;margin-top:4px;}
+.mydel{margin-left:auto;color:var(--muted);background:none;border:none;cursor:pointer;flex-shrink:0;transition:color .2s;}
+.mydel:hover{color:#EF4444;}
+.mydel svg{width:16px;height:16px;}
+.empty{text-align:center;padding:32px 20px;color:var(--muted);font-size:13px;line-height:1.6;}
+.empty svg{width:36px;height:36px;margin:0 auto 10px;display:block;opacity:.3;}
+/* Footer */
+footer{padding:36px 20px 48px;text-align:center;border-top:1px solid var(--border);max-width:540px;margin:0 auto;}
+.flogo{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:900;letter-spacing:-1px;margin-bottom:6px;}
+.fsub{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:14px;}
+.fdev{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text2);border:1px solid var(--border);border-radius:50px;padding:5px 14px;background:var(--surface);}
+.fdev svg{width:12px;height:12px;color:var(--rose);}
+.ficons{display:flex;gap:14px;justify-content:center;margin-top:16px;}
+.ficons svg{width:16px;height:16px;color:var(--muted);transition:color .2s;cursor:pointer;}
+.ficons svg:hover{color:var(--rose);}
 </style>
 </head>
 <body>
-
-<!-- Theme switcher -->
-<div class="theme-switcher">
-  <div class="theme-dot td-rose active"   onclick="setTheme('rose','this')"   title="Rosa"></div>
-  <div class="theme-dot td-violet"         onclick="setTheme('violet','this')" title="Violeta"></div>
-  <div class="theme-dot td-teal"           onclick="setTheme('teal','this')"   title="Teal"></div>
-  <div class="theme-dot td-gold"           onclick="setTheme('gold','this')"   title="Dorado"></div>
-</div>
-
-<!-- Petals -->
-<div class="petals" id="petals"></div>
-
-<!-- ══ HERO ══ -->
+<button class="tbtn" onclick="toggleTheme()">
+  <i data-lucide="sun" class="isun"></i>
+  <i data-lucide="moon" class="imoon"></i>
+</button>
 <section class="hero">
-  <div class="hero-bg"></div>
-
-  <div class="avatar-wrap">
-    <div class="avatar-ring"></div>
-    <div class="avatar-circle" id="avatarCircle">
-      <!-- Anime avatar SVG -->
-      <svg viewBox="0 0 136 136" xmlns="http://www.w3.org/2000/svg" width="136" height="136">
-        <defs>
-          <radialGradient id="skin" cx="50%" cy="38%"><stop offset="0%" stop-color="#FFD8BB"/><stop offset="100%" stop-color="#F5B896"/></radialGradient>
-          <radialGradient id="hair" cx="50%" cy="25%"><stop offset="0%" stop-color="#2C1A4E"/><stop offset="100%" stop-color="#150A28"/></radialGradient>
-          <radialGradient id="bg"   cx="50%" cy="80%"><stop offset="0%" stop-color="#3D1F5C"/><stop offset="100%" stop-color="#150A28"/></radialGradient>
-        </defs>
-        <circle cx="68" cy="68" r="68" fill="url(#bg)"/>
-        <ellipse cx="68" cy="92" rx="56" ry="30" fill="rgba(224,64,138,.1)"/>
-        <rect x="32" y="112" width="72" height="32" rx="10" fill="#2C1A40"/>
-        <ellipse cx="68" cy="136" rx="38" ry="20" fill="#2C1A40"/>
-        <path d="M56,112 Q68,122 80,112" stroke="#E0408A" stroke-width="1.5" fill="none" opacity=".6"/>
-        <rect x="61" y="98" width="14" height="18" rx="5" fill="url(#skin)"/>
-        <ellipse cx="68" cy="74" rx="27" ry="29" fill="url(#skin)"/>
-        <ellipse cx="68" cy="60" rx="30" ry="27" fill="url(#hair)"/>
-        <path d="M40,72 Q34,52 42,43 Q52,32 68,30 Q84,32 94,43 Q102,52 96,72 Q90,56 68,54 Q46,56 40,72Z" fill="#2C1A4E"/>
-        <path d="M42,56 Q38,67 40,80 Q44,70 47,63Z" fill="#2C1A4E"/>
-        <path d="M94,56 Q98,67 96,80 Q92,70 89,63Z" fill="#2C1A4E"/>
-        <path d="M42,47 Q52,40 68,38 Q84,40 94,47 Q88,51 76,49 Q68,47 60,49 Q48,51 42,47Z" fill="#3B2460"/>
-        <ellipse cx="40" cy="76" rx="5" ry="6" fill="url(#skin)"/>
-        <ellipse cx="96" cy="76" rx="5" ry="6" fill="url(#skin)"/>
-        <!-- Eyes -->
-        <ellipse cx="55" cy="76" rx="8" ry="6.5" fill="#150A28"/>
-        <ellipse cx="55" cy="76" rx="6.5" ry="5.5" fill="#6B35C8"/>
-        <ellipse cx="55" cy="76" rx="4"   ry="4"   fill="#150A28"/>
-        <ellipse cx="53" cy="74" rx="1.5" ry="1.5" fill="white" opacity=".95"/>
-        <ellipse cx="81" cy="76" rx="8" ry="6.5" fill="#150A28"/>
-        <ellipse cx="81" cy="76" rx="6.5" ry="5.5" fill="#6B35C8"/>
-        <ellipse cx="81" cy="76" rx="4"   ry="4"   fill="#150A28"/>
-        <ellipse cx="79" cy="74" rx="1.5" ry="1.5" fill="white" opacity=".95"/>
-        <!-- Blush -->
-        <ellipse cx="46" cy="84" rx="7" ry="4" fill="#FFB3C6" opacity=".45"/>
-        <ellipse cx="90" cy="84" rx="7" ry="4" fill="#FFB3C6" opacity=".45"/>
-        <!-- Mouth -->
-        <path d="M61,93 Q68,99 75,93" stroke="#E06090" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <!-- Star accessory -->
-        <g transform="translate(84,43)">
-          <polygon points="0,-7 2,-2 7,-2 3,2 5,7 0,4 -5,7 -3,2 -7,-2 -2,-2" fill="#FBBF24" opacity=".92"/>
-        </g>
-        <!-- Flower -->
-        <g transform="translate(50,43)">
-          <circle cx="0" cy="-4" r="2.8" fill="#E0408A" opacity=".85"/>
-          <circle cx="4" cy="-1" r="2.8" fill="#E0408A" opacity=".85"/>
-          <circle cx="2" cy="3.5" r="2.8" fill="#E0408A" opacity=".85"/>
-          <circle cx="-2" cy="3.5" r="2.8" fill="#E0408A" opacity=".85"/>
-          <circle cx="-4" cy="-1" r="2.8" fill="#E0408A" opacity=".85"/>
-          <circle cx="0" cy="0" r="3" fill="#FBBF24"/>
-        </g>
+  <div class="hbg"></div>
+  <div class="clouds">
+    <svg class="cloud" style="top:7%;width:180px;opacity:.7;animation-duration:30s;" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg"><ellipse cx="90" cy="40" rx="80" ry="22" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="65" cy="30" rx="40" ry="26" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="110" cy="28" rx="35" ry="22" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/></svg>
+    <svg class="cloud" style="top:16%;width:120px;opacity:.45;animation-duration:42s;animation-delay:-14s;" viewBox="0 0 120 48" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="34" rx="52" ry="16" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="42" cy="24" rx="28" ry="20" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="78" cy="22" rx="24" ry="17" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/></svg>
+    <svg class="cloud" style="top:4%;width:220px;opacity:.35;animation-duration:55s;animation-delay:-25s;" viewBox="0 0 220 70" xmlns="http://www.w3.org/2000/svg"><ellipse cx="110" cy="48" rx="100" ry="24" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="78" cy="34" rx="52" ry="30" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="145" cy="32" rx="44" ry="26" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/></svg>
+    <svg class="cloud" style="bottom:14%;width:150px;opacity:.3;animation-duration:48s;animation-delay:-8s;" viewBox="0 0 150 54" xmlns="http://www.w3.org/2000/svg"><ellipse cx="75" cy="38" rx="66" ry="18" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="52" cy="28" rx="36" ry="24" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/><ellipse cx="102" cy="26" rx="32" ry="20" fill="var(--cf)" stroke="var(--cs)" stroke-width="1.5"/></svg>
+  </div>
+  <div class="avwrap">
+    <div class="avring"></div>
+    <div class="avcircle">
+      <svg viewBox="0 0 134 134" xmlns="http://www.w3.org/2000/svg" width="134" height="134">
+        <defs><radialGradient id="skin" cx="50%" cy="38%"><stop offset="0%" stop-color="#FFD8BB"/><stop offset="100%" stop-color="#F5B896"/></radialGradient><radialGradient id="avbg" cx="50%" cy="80%"><stop offset="0%" stop-color="#F9C8E8"/><stop offset="100%" stop-color="#F0BADC"/></radialGradient></defs>
+        <circle cx="67" cy="67" r="67" fill="url(#avbg)"/>
+        <rect x="32" y="112" width="70" height="30" rx="10" fill="#E8A0C8"/>
+        <ellipse cx="67" cy="134" rx="38" ry="20" fill="#E8A0C8"/>
+        <rect x="60" y="97" width="14" height="18" rx="5" fill="url(#skin)"/>
+        <ellipse cx="67" cy="73" rx="27" ry="29" fill="url(#skin)"/>
+        <ellipse cx="67" cy="59" rx="30" ry="27" fill="#2C1A4E"/>
+        <path d="M39,72 Q33,52 41,43 Q51,32 67,30 Q83,32 93,43 Q101,52 95,72 Q89,56 67,54 Q45,56 39,72Z" fill="#2C1A4E"/>
+        <ellipse cx="39" cy="75" rx="5" ry="6" fill="url(#skin)"/>
+        <ellipse cx="95" cy="75" rx="5" ry="6" fill="url(#skin)"/>
+        <ellipse cx="54" cy="75" rx="8" ry="6.5" fill="#150A28"/><ellipse cx="54" cy="75" rx="6.5" ry="5.5" fill="#6B35C8"/><ellipse cx="54" cy="75" rx="4" ry="4" fill="#150A28"/><ellipse cx="52" cy="73" rx="1.5" ry="1.5" fill="white" opacity=".95"/>
+        <ellipse cx="80" cy="75" rx="8" ry="6.5" fill="#150A28"/><ellipse cx="80" cy="75" rx="6.5" ry="5.5" fill="#6B35C8"/><ellipse cx="80" cy="75" rx="4" ry="4" fill="#150A28"/><ellipse cx="78" cy="73" rx="1.5" ry="1.5" fill="white" opacity=".95"/>
+        <ellipse cx="45" cy="83" rx="7" ry="4" fill="#FFB3C6" opacity=".5"/>
+        <ellipse cx="89" cy="83" rx="7" ry="4" fill="#FFB3C6" opacity=".5"/>
+        <path d="M60,92 Q67,98 74,92" stroke="#D06080" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <g transform="translate(83,42)"><polygon points="0,-7 2,-2 7,-2 3,2 5,7 0,4 -5,7 -3,2 -7,-2 -2,-2" fill="#FBBF24" opacity=".92"/></g>
       </svg>
     </div>
-    <!-- Orbs -->
-    <div class="orb o1"></div>
-    <div class="orb o2"></div>
-    <div class="orb o3"></div>
-    <!-- Bunny mascot -->
-    <div class="bunny-wrap">
-      <svg viewBox="0 0 70 90" xmlns="http://www.w3.org/2000/svg" width="70" height="90">
-        <!-- Ears -->
-        <ellipse cx="22" cy="22" rx="9" ry="20" fill="#F5E6F5" opacity=".95"/>
-        <ellipse cx="22" cy="22" rx="5" ry="14" fill="#F9AECF" opacity=".7"/>
-        <ellipse cx="48" cy="22" rx="9" ry="20" fill="#F5E6F5" opacity=".95"/>
-        <ellipse cx="48" cy="22" rx="5" ry="14" fill="#F9AECF" opacity=".7"/>
-        <!-- Head -->
-        <ellipse cx="35" cy="46" rx="22" ry="20" fill="#F5E6F5"/>
-        <!-- Body -->
-        <ellipse cx="35" cy="72" rx="18" ry="16" fill="#F5E6F5"/>
-        <!-- Belly -->
-        <ellipse cx="35" cy="74" rx="11" ry="10" fill="#FAD6EA" opacity=".6"/>
-        <!-- Eyes -->
-        <circle cx="27" cy="44" r="4" fill="#1A0F2E"/>
-        <circle cx="43" cy="44" r="4" fill="#1A0F2E"/>
-        <circle cx="26" cy="43" r="1.5" fill="white" opacity=".9"/>
-        <circle cx="42" cy="43" r="1.5" fill="white" opacity=".9"/>
-        <!-- Blush -->
-        <ellipse cx="22" cy="49" rx="5" ry="3" fill="#F9AECF" opacity=".6"/>
-        <ellipse cx="48" cy="49" rx="5" ry="3" fill="#F9AECF" opacity=".6"/>
-        <!-- Nose -->
-        <ellipse cx="35" cy="51" rx="3" ry="2" fill="#F9AECF"/>
-        <!-- Mouth -->
-        <path d="M31,54 Q35,58 39,54" stroke="#F9AECF" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <!-- Paws -->
-        <ellipse cx="20" cy="78" rx="7" ry="5" fill="#F5E6F5"/>
-        <ellipse cx="50" cy="78" rx="7" ry="5" fill="#F5E6F5"/>
-        <!-- Star on belly -->
-        <polygon points="35,67 36.5,71 40.5,71 37.5,74 38.5,78 35,76 31.5,78 32.5,74 29.5,71 33.5,71" fill="#FBBF24" opacity=".5"/>
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="bunwrap">
+      <svg viewBox="0 0 68 88" xmlns="http://www.w3.org/2000/svg" width="68" height="88">
+        <ellipse cx="22" cy="22" rx="9" ry="20" fill="#FEE2F0"/>
+        <ellipse cx="22" cy="22" rx="5" ry="14" fill="#FBAECC" opacity=".7"/>
+        <ellipse cx="46" cy="22" rx="9" ry="20" fill="#FEE2F0"/>
+        <ellipse cx="46" cy="22" rx="5" ry="14" fill="#FBAECC" opacity=".7"/>
+        <ellipse cx="34" cy="46" rx="22" ry="20" fill="#FEF0F8"/>
+        <ellipse cx="34" cy="72" rx="18" ry="16" fill="#FEF0F8"/>
+        <ellipse cx="34" cy="74" rx="11" ry="10" fill="#FBAECC" opacity=".5"/>
+        <circle cx="26" cy="44" r="4" fill="#2C1A4E"/><circle cx="42" cy="44" r="4" fill="#2C1A4E"/>
+        <circle cx="25" cy="43" r="1.5" fill="white" opacity=".9"/><circle cx="41" cy="43" r="1.5" fill="white" opacity=".9"/>
+        <ellipse cx="22" cy="49" rx="5" ry="3" fill="#FBAECC" opacity=".6"/>
+        <ellipse cx="46" cy="49" rx="5" ry="3" fill="#FBAECC" opacity=".6"/>
+        <ellipse cx="34" cy="51" rx="3" ry="2" fill="#FBAECC"/>
+        <path d="M30,54 Q34,58 38,54" stroke="#FBAECC" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="20" cy="78" rx="7" ry="5" fill="#FEE2F0"/>
+        <ellipse cx="48" cy="78" rx="7" ry="5" fill="#FEE2F0"/>
       </svg>
     </div>
   </div>
-
-  <div class="hero-name">
+  <div class="hname">
     <span class="hi">✦ hola, soy</span>
     <span class="c1">Cami</span><span class="c2">la</span>
   </div>
-
-  <p class="hero-bio">
-    Bienvenid@ a mi universo de <b>K-Dramas, Anime y K-Pop</b>. Aquí guardo todo lo que me hace llorar, reír y sentir mariposas 🦋
-  </p>
-
+  <p class="hbio">Bienvenid@ a mi universo de <b>K-Dramas, Anime y K-Pop</b>. Aquí guardo todo lo que me hace llorar, reír y sentir mariposas 🦋</p>
   <div class="tags">
-    <div class="tag" style="color:#E0408A;border-color:rgba(224,64,138,.3);background:rgba(224,64,138,.08);">
-      <i data-lucide="heart" style="width:11px;height:11px;"></i> K-Drama
-    </div>
-    <div class="tag" style="color:#C084FC;border-color:rgba(192,132,252,.3);background:rgba(192,132,252,.08);">
-      <i data-lucide="sword" style="width:11px;height:11px;"></i> Anime
-    </div>
-    <div class="tag" style="color:#2DD4BF;border-color:rgba(45,212,191,.3);background:rgba(45,212,191,.08);">
-      <i data-lucide="music" style="width:11px;height:11px;"></i> K-Pop
-    </div>
-    <div class="tag" style="color:#FBBF24;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08);">
-      <i data-lucide="clapperboard" style="width:11px;height:11px;"></i> Cine Asiático
-    </div>
+    <div class="tag" style="color:#F472B6;border-color:rgba(244,114,182,.3);background:rgba(244,114,182,.08);"><i data-lucide="heart" style="width:11px;height:11px;"></i> K-Drama</div>
+    <div class="tag" style="color:#A78BFA;border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.08);"><i data-lucide="sword" style="width:11px;height:11px;"></i> Anime</div>
+    <div class="tag" style="color:#2DD4BF;border-color:rgba(45,212,191,.3);background:rgba(45,212,191,.08);"><i data-lucide="music" style="width:11px;height:11px;"></i> K-Pop</div>
+    <div class="tag" style="color:#FBBF24;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.08);"><i data-lucide="clapperboard" style="width:11px;height:11px;"></i> Cine Asiático</div>
   </div>
-
-  <div class="cta-row">
-    <div class="btn-main" onclick="scroll2('recomienda')">
-      <i data-lucide="sparkles"></i> Ver mis favoritos
-    </div>
-    <div class="btn-sec" onclick="scroll2('mood')">
-      <i data-lucide="brain"></i> ¿Qué ver hoy?
-    </div>
+  <div class="crow">
+    <div class="bmain" onclick="scroll2('recomienda')"><i data-lucide="sparkles"></i> Ver mis favoritos</div>
+    <div class="bsec" onclick="scroll2('music-player')"><i data-lucide="music-2"></i> OSTs</div>
   </div>
-
-  <div class="scroll-cue">
-    <span>scroll</span>
-    <i data-lucide="chevrons-down"></i>
-  </div>
+  <div class="scue"><span>scroll</span><i data-lucide="chevrons-down"></i></div>
 </section>
 
-<!-- ══ QUOTE ══ -->
-<div class="wrap" style="padding-top:48px;">
-  <div class="quote-block">
-    <div class="q-top">
-      <div class="q-av">
-        <svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" width="42" height="42">
-          <circle cx="21" cy="21" r="21" fill="#2C1A4E"/>
-          <ellipse cx="21" cy="17" rx="8" ry="9" fill="#FFD8BB"/>
-          <ellipse cx="21" cy="13" rx="9" ry="8" fill="#2C1A4E"/>
-          <ellipse cx="21" cy="36" rx="13" ry="9" fill="#3D1F5C"/>
-        </svg>
-      </div>
-      <div>
-        <div class="q-name">Camila ✨</div>
-        <div class="q-role">@camiverse · creadora</div>
-      </div>
+<div class="wrap" style="padding-top:52px;">
+  <div class="qblock">
+    <div class="qtop">
+      <div class="qav"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" width="42" height="42"><circle cx="21" cy="21" r="21" fill="#F9C8E8"/><ellipse cx="21" cy="17" rx="8" ry="9" fill="#FFD8BB"/><ellipse cx="21" cy="13" rx="9" ry="8" fill="#2C1A4E"/><ellipse cx="21" cy="36" rx="13" ry="9" fill="#E8A0C8"/></svg></div>
+      <div><div class="qname">Camila ✨</div><div class="qrole">@camiverse · creadora</div></div>
     </div>
-    <p class="q-text">
-      "Los K-Dramas me enseñaron que el amor puede ser <b>épico y cotidiano</b> al mismo tiempo.
-      Esta página es mi forma de compartir esa magia con ustedes 🌸"
-    </p>
+    <p class="qtxt">"Los K-Dramas me enseñaron que el amor puede ser <b>épico y cotidiano</b> al mismo tiempo. Esta página es mi forma de compartir esa magia con ustedes 🌸"</p>
   </div>
 </div>
 
-<!-- ══ CAMI RECOMIENDA ══ -->
-<div class="wrap" id="recomienda" style="padding-top:8px;">
-  <div class="eyebrow" style="color:var(--accent);">
-    <i data-lucide="star"></i> Cami recomienda
-  </div>
-  <h2 class="sec-title">Mis favoritos del momento</h2>
-  <div class="rec-grid">
-    <!-- Lovely Runner -->
-    <div class="rec-card">
-      <div class="rec-cover">
-        <div class="rec-cover-inner">
-          <svg viewBox="0 0 110 155" xmlns="http://www.w3.org/2000/svg" width="110" height="155" style="width:100%;height:100%">
-            <rect width="110" height="155" fill="#1A0828"/>
-            <circle cx="55" cy="62" r="42" fill="rgba(224,64,138,.18)"/>
-            <circle cx="55" cy="62" r="28" fill="rgba(224,64,138,.3)"/>
-            <circle cx="55" cy="62" r="16" fill="rgba(224,64,138,.45)"/>
-            <text x="55" y="70" text-anchor="middle" font-size="20">🌸</text>
-            <text x="55" y="128" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.5)" font-family="sans-serif">2024 · 16 eps</text>
-          </svg>
-        </div>
-        <div class="rec-grad"></div>
-        <div class="rec-top-badges">
-          <div class="rec-badge" style="background:rgba(224,64,138,.85);">★ TOP 1</div>
-          <div class="rec-fav">💗</div>
-        </div>
-        <div class="rec-info">
-          <div class="rec-stars">
-            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-          </div>
-          <div class="rec-title">Lovely Runner</div>
-          <div class="rec-note">"Me lloré 4 capítulos seguidos" — Cami</div>
-        </div>
-      </div>
-    </div>
-    <!-- Goblin -->
-    <div class="rec-card">
-      <div class="rec-cover">
-        <div class="rec-cover-inner">
-          <svg viewBox="0 0 110 155" xmlns="http://www.w3.org/2000/svg" width="110" height="155" style="width:100%;height:100%">
-            <rect width="110" height="155" fill="#0D0820"/>
-            <circle cx="55" cy="62" r="42" fill="rgba(192,132,252,.12)"/>
-            <circle cx="55" cy="62" r="28" fill="rgba(192,132,252,.25)"/>
-            <circle cx="55" cy="62" r="16" fill="rgba(192,132,252,.4)"/>
-            <text x="55" y="70" text-anchor="middle" font-size="20">👻</text>
-            <text x="55" y="128" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.5)" font-family="sans-serif">2016 · 16 eps</text>
-          </svg>
-        </div>
-        <div class="rec-grad"></div>
-        <div class="rec-top-badges">
-          <div class="rec-badge" style="background:rgba(192,132,252,.85);">CLÁSICO</div>
-          <div class="rec-fav">💜</div>
-        </div>
-        <div class="rec-info">
-          <div class="rec-stars">
-            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-          </div>
-          <div class="rec-title">Goblin</div>
-          <div class="rec-note">"El OST me destruyó el corazón" — Cami</div>
-        </div>
-      </div>
-    </div>
-    <!-- Demon Slayer -->
-    <div class="rec-card">
-      <div class="rec-cover">
-        <div class="rec-cover-inner">
-          <svg viewBox="0 0 110 155" xmlns="http://www.w3.org/2000/svg" width="110" height="155" style="width:100%;height:100%">
-            <rect width="110" height="155" fill="#0D1017"/>
-            <circle cx="55" cy="62" r="42" fill="rgba(239,68,68,.12)"/>
-            <circle cx="55" cy="62" r="28" fill="rgba(239,68,68,.25)"/>
-            <circle cx="55" cy="62" r="16" fill="rgba(239,68,68,.4)"/>
-            <text x="55" y="70" text-anchor="middle" font-size="20">⚔️</text>
-            <text x="55" y="128" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.5)" font-family="sans-serif">2019 · Anime</text>
-          </svg>
-        </div>
-        <div class="rec-grad"></div>
-        <div class="rec-top-badges">
-          <div class="rec-badge" style="background:rgba(239,68,68,.85);">ANIME</div>
-          <div class="rec-fav">🔥</div>
-        </div>
-        <div class="rec-info">
-          <div class="rec-stars">
-            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-          </div>
-          <div class="rec-title">Demon Slayer</div>
-          <div class="rec-note">"Tanjiro me hizo creer en la bondad" — Cami</div>
-        </div>
-      </div>
-    </div>
-    <!-- Frieren -->
-    <div class="rec-card">
-      <div class="rec-cover">
-        <div class="rec-cover-inner">
-          <svg viewBox="0 0 110 155" xmlns="http://www.w3.org/2000/svg" width="110" height="155" style="width:100%;height:100%">
-            <rect width="110" height="155" fill="#081210"/>
-            <circle cx="55" cy="62" r="42" fill="rgba(45,212,191,.1)"/>
-            <circle cx="55" cy="62" r="28" fill="rgba(45,212,191,.22)"/>
-            <circle cx="55" cy="62" r="16" fill="rgba(45,212,191,.38)"/>
-            <text x="55" y="70" text-anchor="middle" font-size="20">🌿</text>
-            <text x="55" y="128" text-anchor="middle" font-size="10" fill="rgba(255,255,255,.5)" font-family="sans-serif">2023 · Anime</text>
-          </svg>
-        </div>
-        <div class="rec-grad"></div>
-        <div class="rec-top-badges">
-          <div class="rec-badge" style="background:rgba(45,212,191,.85);">2024</div>
-          <div class="rec-fav">✨</div>
-        </div>
-        <div class="rec-info">
-          <div class="rec-stars">
-            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
-          </div>
-          <div class="rec-title">Frieren</div>
-          <div class="rec-note">"Te hace pensar en el tiempo y el amor" — Cami</div>
-        </div>
-      </div>
-    </div>
+<div class="wrap sec" id="recomienda">
+  <div class="ey" style="color:var(--rose);"><i data-lucide="star"></i> Cami recomienda</div>
+  <h2 class="stit">Mis favoritos del momento</h2>
+  <div class="rgrid">
+    <div class="rcard"><div class="rcov"><div class="rcov-inner"><svg viewBox="0 0 110 155" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="110" height="155" fill="#2D0A20"/><circle cx="55" cy="62" r="40" fill="rgba(244,114,182,.2)"/><circle cx="55" cy="62" r="26" fill="rgba(244,114,182,.35)"/><circle cx="55" cy="62" r="14" fill="rgba(244,114,182,.5)"/><circle cx="55" cy="62" r="6" fill="rgba(255,255,255,.4)"/></svg></div><div class="rgrad"></div><div class="rbadges"><div class="rbadge" style="background:rgba(244,114,182,.85);">★ TOP 1</div><div class="rfav">💗</div></div><div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Lovely Runner</div><div class="rnote">"Me lloré 4 capítulos seguidos"</div></div></div></div>
+    <div class="rcard"><div class="rcov"><div class="rcov-inner"><svg viewBox="0 0 110 155" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="110" height="155" fill="#0D0820"/><circle cx="55" cy="62" r="40" fill="rgba(167,139,250,.18)"/><circle cx="55" cy="62" r="26" fill="rgba(167,139,250,.3)"/><circle cx="55" cy="62" r="14" fill="rgba(167,139,250,.45)"/><circle cx="55" cy="62" r="6" fill="rgba(255,255,255,.35)"/></svg></div><div class="rgrad"></div><div class="rbadges"><div class="rbadge" style="background:rgba(167,139,250,.85);">CLÁSICO</div><div class="rfav">💜</div></div><div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Goblin</div><div class="rnote">"El OST me destruyó el corazón"</div></div></div></div>
+    <div class="rcard"><div class="rcov"><div class="rcov-inner"><svg viewBox="0 0 110 155" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="110" height="155" fill="#150508"/><circle cx="55" cy="62" r="40" fill="rgba(239,68,68,.18)"/><circle cx="55" cy="62" r="26" fill="rgba(239,68,68,.3)"/><circle cx="55" cy="62" r="14" fill="rgba(239,68,68,.45)"/><circle cx="55" cy="62" r="6" fill="rgba(255,255,255,.35)"/></svg></div><div class="rgrad"></div><div class="rbadges"><div class="rbadge" style="background:rgba(239,68,68,.85);">ANIME</div><div class="rfav">🔥</div></div><div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Demon Slayer</div><div class="rnote">"Tanjiro me hizo creer en la bondad"</div></div></div></div>
+    <div class="rcard"><div class="rcov"><div class="rcov-inner"><svg viewBox="0 0 110 155" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="110" height="155" fill="#081210"/><circle cx="55" cy="62" r="40" fill="rgba(45,212,191,.15)"/><circle cx="55" cy="62" r="26" fill="rgba(45,212,191,.26)"/><circle cx="55" cy="62" r="14" fill="rgba(45,212,191,.4)"/><circle cx="55" cy="62" r="6" fill="rgba(255,255,255,.35)"/></svg></div><div class="rgrad"></div><div class="rbadges"><div class="rbadge" style="background:rgba(45,212,191,.85);">2024</div><div class="rfav">✨</div></div><div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Frieren</div><div class="rnote">"Te hace pensar en el tiempo y el amor"</div></div></div></div>
   </div>
 </div>
 
-<!-- ══ MOOD PICKER ══ -->
-<div class="wrap mood-sec" id="mood">
-  <div class="eyebrow" style="color:var(--accent2);">
-    <i data-lucide="brain-circuit"></i> ¿Qué ver hoy?
+<div class="wrap psec" id="music-player">
+  <div class="ey" style="color:var(--lilac);"><i data-lucide="music-2"></i> OSTs favoritos</div>
+  <h2 class="stit" style="margin-bottom:16px;">La playlist de Cami</h2>
+  <div class="pcard">
+    <div class="pcover">
+      <div class="part"><i data-lucide="music-2"></i></div>
+      <div class="pinfo">
+        <div class="ptrack" id="playerTrack">Goblin OST — Stay With Me</div>
+        <div class="pfrom" id="playerFrom">Chanyeol &amp; Punch · Goblin</div>
+      </div>
+    </div>
+    <div class="pctrl">
+      <button class="cbtn" onclick="prevTrack()"><i data-lucide="skip-back"></i></button>
+      <button class="cplay" id="playBtn" onclick="togglePlay()"><i data-lucide="play" id="playIcon"></i></button>
+      <button class="cbtn" onclick="nextTrack()"><i data-lucide="skip-forward"></i></button>
+      <button class="cbtn" onclick="toggleRepeat()" id="repeatBtn"><i data-lucide="repeat"></i></button>
+    </div>
+    <input type="range" class="pbar" id="progressBar" min="0" max="100" value="0" oninput="seekTo(this.value)" style="--pct:0%">
+    <div class="ptimes"><span id="timeNow">0:00</span><span id="timeTot">0:00</span></div>
+    <div class="tlist" id="trackList"></div>
   </div>
-  <h2 class="sec-title">Dime cómo te sientes</h2>
-  <div class="mood-grid" id="moodGrid">
-    <button class="mood-btn" data-mood="llorar" onclick="pickMood(this)">
-      <i data-lucide="cloud-rain" class="mood-icon"></i>
-      <span class="mood-label">Quiero llorar</span>
-    </button>
-    <button class="mood-btn" data-mood="emocion" onclick="pickMood(this)">
-      <i data-lucide="zap" class="mood-icon"></i>
-      <span class="mood-label">Emocionarme</span>
-    </button>
-    <button class="mood-btn" data-mood="amor" onclick="pickMood(this)">
-      <i data-lucide="heart" class="mood-icon"></i>
-      <span class="mood-label">Romántico</span>
-    </button>
-    <button class="mood-btn" data-mood="reir" onclick="pickMood(this)">
-      <i data-lucide="laugh" class="mood-icon"></i>
-      <span class="mood-label">Reírme</span>
-    </button>
-    <button class="mood-btn" data-mood="musica" onclick="pickMood(this)">
-      <i data-lucide="headphones" class="mood-icon"></i>
-      <span class="mood-label">Música</span>
-    </button>
-    <button class="mood-btn" data-mood="epico" onclick="pickMood(this)">
-      <i data-lucide="flame" class="mood-icon"></i>
-      <span class="mood-label">Épico</span>
-    </button>
+  <audio id="audioEl"></audio>
+</div>
+
+<div class="wrap msec" id="mood">
+  <div class="ey" style="color:var(--lilac);"><i data-lucide="brain-circuit"></i> ¿Qué ver hoy?</div>
+  <h2 class="stit">Dime cómo te sientes</h2>
+  <div class="mgrid">
+    <button class="mbtn" data-mood="llorar" onclick="pickMood(this)"><i data-lucide="cloud-rain" class="micon"></i><span class="mlbl">Quiero llorar</span></button>
+    <button class="mbtn" data-mood="emocion" onclick="pickMood(this)"><i data-lucide="zap" class="micon"></i><span class="mlbl">Emocionarme</span></button>
+    <button class="mbtn" data-mood="amor" onclick="pickMood(this)"><i data-lucide="heart" class="micon"></i><span class="mlbl">Romántico</span></button>
+    <button class="mbtn" data-mood="reir" onclick="pickMood(this)"><i data-lucide="laugh" class="micon"></i><span class="mlbl">Reírme</span></button>
+    <button class="mbtn" data-mood="musica" onclick="pickMood(this)"><i data-lucide="headphones" class="micon"></i><span class="mlbl">Música</span></button>
+    <button class="mbtn" data-mood="epico" onclick="pickMood(this)"><i data-lucide="flame" class="micon"></i><span class="mlbl">Épico</span></button>
   </div>
-  <div class="mood-result" id="moodResult">
-    <div class="mr-head" id="moodHead">CAMI RECOMIENDA</div>
-    <div class="mr-items" id="moodItems"></div>
+  <div class="mres" id="moodResult"><div class="mrh" id="moodHead">CAMI RECOMIENDA</div><div class="mritems" id="moodItems"></div></div>
+</div>
+
+<div class="wrap fsec">
+  <div class="ey" style="color:var(--teal);"><i data-lucide="layout-grid"></i> En CamiVerse</div>
+  <h2 class="stit">Todo en un lugar</h2>
+  <div class="fgrid">
+    <a class="fcard" href="#music-player"><div class="fiw"><i data-lucide="music-2"></i></div><div class="fn">OSTs &amp; Música</div><div class="fd">10 bandas sonoras icónicas con player</div></a>
+    <a class="fcard" href="#recomienda"><div class="fiw"><i data-lucide="clapperboard"></i></div><div class="fn">Favoritos</div><div class="fd">Las series que Cami recomienda</div></a>
+    <a class="fcard" href="#miseries"><div class="fiw"><i data-lucide="bookmark-plus"></i></div><div class="fn">Mi lista</div><div class="fd">Agrega tus series y animes favoritos</div></a>
+    <a class="fcard" href="#mood"><div class="fiw"><i data-lucide="brain-circuit"></i></div><div class="fn">¿Qué ver?</div><div class="fd">Recomendaciones por estado de ánimo</div></a>
   </div>
 </div>
 
-<!-- ══ FEATURES ══ -->
-<div class="wrap feat-sec">
-  <div class="eyebrow" style="color:var(--accent3);">
-    <i data-lucide="layout-grid"></i> En CamiVerse
-  </div>
-  <h2 class="sec-title">Todo en un lugar</h2>
-  <div class="feat-grid">
-    <a class="feat-card" href="#musica">
-      <div class="feat-icon-wrap"><i data-lucide="music-2"></i></div>
-      <div class="feat-name">OSTs & Música</div>
-      <div class="feat-desc">10 bandas sonoras icónicas con player completo y EQ</div>
-    </a>
-    <a class="feat-card" href="#trailers">
-      <div class="feat-icon-wrap"><i data-lucide="clapperboard"></i></div>
-      <div class="feat-name">Trailers</div>
-      <div class="feat-desc">Títulos trending con trailers reales en YouTube</div>
-    </a>
-    <a class="feat-card" href="#juegos">
-      <div class="feat-icon-wrap"><i data-lucide="gamepad-2"></i></div>
-      <div class="feat-name">Mini-Juegos</div>
-      <div class="feat-desc">Trivia K-Pop, adivina el título y test de personaje</div>
-    </a>
-    <a class="feat-card" href="#chat">
-      <div class="feat-icon-wrap"><i data-lucide="bot"></i></div>
-      <div class="feat-name">Chat con IA</div>
-      <div class="feat-desc">Pide recomendaciones inteligentes al instante</div>
-    </a>
-  </div>
-</div>
-
-<!-- ══ CAMI AGREGA SUS SERIES ══ -->
-<div class="wrap add-sec" id="miseries">
-  <div class="eyebrow" style="color:var(--accent);">
-    <i data-lucide="plus-circle"></i> Mi lista personal
-  </div>
-  <h2 class="sec-title">Cami agrega sus series</h2>
-
-  <div class="add-form">
+<div class="wrap asec" id="miseries">
+  <div class="ey" style="color:var(--rose);"><i data-lucide="plus-circle"></i> Mi lista personal</div>
+  <h2 class="stit">Cami agrega sus series</h2>
+  <div class="aform">
     <input id="f-title" type="text" placeholder="Nombre de la serie o película…" maxlength="60">
-    <select id="f-type">
-      <option value="">— Tipo —</option>
-      <option value="k-drama">🌸 K-Drama</option>
-      <option value="anime">⚔️ Anime</option>
-      <option value="k-pop">🎵 K-Pop / Artista</option>
-      <option value="pelicula">🎬 Película</option>
-      <option value="otro">✨ Otro</option>
-    </select>
+    <select id="f-type"><option value="">— Tipo —</option><option value="k-drama">🌸 K-Drama</option><option value="anime">⚔️ Anime</option><option value="k-pop">🎵 K-Pop / Artista</option><option value="pelicula">🎬 Película</option><option value="otro">✨ Otro</option></select>
     <textarea id="f-note" placeholder="Mi opinión personal… (opcional)"></textarea>
-    <button class="add-btn" onclick="addItem()">
-      <i data-lucide="plus"></i> Agregar a mi lista
-    </button>
+    <button class="abtn" onclick="addItem()"><i data-lucide="plus"></i> Agregar a mi lista</button>
   </div>
-
-  <div class="my-list" id="myList">
-    <div class="empty-list" id="emptyMsg">
-      <i data-lucide="bookmark"></i>
-      Aún no has agregado nada.<br>¡Empieza con tu favorita! 🌸
-    </div>
-  </div>
+  <div class="mylist" id="myList"><div class="empty" id="emptyMsg"><i data-lucide="bookmark"></i>Aún no has agregado nada.<br>¡Empieza con tu favorita! 🌸</div></div>
 </div>
 
-<!-- ══ FOOTER ══ -->
 <footer>
-  <div class="foot-logo"><span>Cami</span>Verse</div>
-  <div class="foot-sub">
-    Hecho con 💗 por André para Camila<br>
-    Tu universo personal de K-Drama, Anime y K-Pop
-  </div>
-  <div class="foot-icons">
-    <i data-lucide="heart"></i>
-    <i data-lucide="star"></i>
-    <i data-lucide="music"></i>
-    <i data-lucide="sparkles"></i>
-  </div>
+  <div class="flogo"><span class="c1">Cami</span><span class="c2">Verse</span></div>
+  <div class="fsub">Tu universo personal de K-Drama, Anime y K-Pop</div>
+  <div class="fdev"><i data-lucide="code-2"></i> Dev. by André</div>
+  <div class="ficons"><i data-lucide="heart"></i><i data-lucide="star"></i><i data-lucide="music"></i><i data-lucide="sparkles"></i></div>
 </footer>
-
 <script>
-/* ── Lucide icons ── */
 lucide.createIcons();
-
-/* ── Petals ── */
-(function(){
-  var c = document.getElementById('petals');
-  var list = ['🌸','🌺','✨','⭐','💮','🌷','🩷','💜'];
-  for(var i=0;i<20;i++){
-    var p=document.createElement('div'); p.className='petal';
-    p.textContent=list[i%list.length];
-    p.style.left=(Math.random()*100)+'%';
-    p.style.animationDuration=(9+Math.random()*10)+'s';
-    p.style.animationDelay=(Math.random()*14)+'s';
-    p.style.fontSize=(12+Math.random()*10)+'px';
-    c.appendChild(p);
-  }
-})();
-
-/* ── Theme ── */
-function setTheme(t){
-  document.documentElement.setAttribute('data-theme',t);
-  document.querySelectorAll('.theme-dot').forEach(function(d){ d.classList.remove('active'); });
-  var map={rose:0,violet:1,teal:2,gold:3};
-  document.querySelectorAll('.theme-dot')[map[t]].classList.add('active');
-  localStorage.setItem('cv-theme',t);
-  lucide.createIcons();
-}
-(function(){
-  var saved=localStorage.getItem('cv-theme')||'rose';
-  if(saved!=='rose') setTheme(saved);
-})();
-
-/* ── Scroll helper ── */
-function scroll2(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
-
-/* ── Mood picker ── */
-var MOODS={
-  llorar:{label:'Para que llores bonito 🌧️',icon:'cloud-rain',items:[
-    {icon:'heart',t:'Lovely Runner',d:'Vas a llorar de amor y de angustia'},
-    {icon:'music',t:'Your Lie in April',d:'El anime que destruye corazones'},
-    {icon:'ghost',t:'Goblin',d:'La escena final te rompe el alma'}
-  ]},
-  emocion:{label:'Para que te emociones ⚡',icon:'zap',items:[
-    {icon:'sword',t:'Demon Slayer',d:'Acción pura que te pone la piel de gallina'},
-    {icon:'trending-up',t:'Solo Leveling',d:'El despertar más épico del anime'},
-    {icon:'mountain',t:'Attack on Titan',d:'Te cambia la perspectiva de todo'}
-  ]},
-  amor:{label:'Para sentir mariposas 💕',icon:'heart',items:[
-    {icon:'plane',t:'Crash Landing on You',d:'El romance que lo tiene todo'},
-    {icon:'gem',t:'Queen of Tears',d:'El amor que supera cualquier obstáculo'},
-    {icon:'mail',t:'Past Lives',d:'Te hace pensar en el amor eterno'}
-  ]},
-  reir:{label:'Para reírte mucho 😂',icon:'laugh',items:[
-    {icon:'coffee',t:'Itaewon Class',d:'Con momentos que te sacan carcajadas'},
-    {icon:'sparkles',t:'My Demon',d:'La dinámica entre protagonistas es adorable'},
-    {icon:'mic',t:'BTS Variety Shows',d:'Jin solito da para horas de risa'}
-  ]},
-  musica:{label:'Para escuchar algo increíble 🎵',icon:'headphones',items:[
-    {icon:'music',t:'BTS – Spring Day',d:'La canción más emotiva de K-Pop'},
-    {icon:'moon',t:'IU – Through the Night',d:'Lo-fi perfecto para cualquier noche'},
-    {icon:'radio',t:'CLOY OST completo',d:'Melodías que te transportan a Corea'}
-  ]},
-  epico:{label:'Para algo épico y grandioso 🔥',icon:'flame',items:[
-    {icon:'shield',t:'Vinland Saga S2',d:'La mejor evolución de un personaje'},
-    {icon:'wind',t:"Frieren: Beyond Journey's End",d:'Épico en la emoción, no en el ruido'},
-    {icon:'sword',t:'AoT – Guren no Yumiya',d:'El opening que hace historia'}
-  ]}
-};
-
-function pickMood(btn){
-  document.querySelectorAll('.mood-btn').forEach(function(b){b.classList.remove('on');});
-  btn.classList.add('on');
-  var d=MOODS[btn.getAttribute('data-mood')];
-  document.getElementById('moodHead').textContent=d.label;
-  var items=document.getElementById('moodItems');
-  items.innerHTML='';
-  d.items.forEach(function(item){
-    var div=document.createElement('div'); div.className='mr-item';
-    div.innerHTML='<i data-lucide="'+item.icon+'" class="mr-item-icon"></i>'
-      +'<div><div class="mr-item-title">'+item.t+'</div><div class="mr-item-desc">'+item.d+'</div></div>';
-    items.appendChild(div);
-  });
-  var r=document.getElementById('moodResult');
-  r.classList.remove('show'); void r.offsetWidth; r.classList.add('show');
-  lucide.createIcons();
-}
-
-/* ── Mi lista (localStorage) ── */
-var TYPE_DATA={
-  'k-drama':{icon:'🌸',label:'K-Drama'},
-  'anime':  {icon:'⚔️',label:'Anime'},
-  'k-pop':  {icon:'🎵',label:'K-Pop'},
-  'pelicula':{icon:'🎬',label:'Película'},
-  'otro':   {icon:'✨',label:'Otro'}
-};
-
-function loadList(){
-  try{ return JSON.parse(localStorage.getItem('cv-mylist')||'[]'); }
-  catch(e){ return []; }
-}
-function saveList(list){ localStorage.setItem('cv-mylist', JSON.stringify(list)); }
-
-function renderList(){
-  var list=loadList();
-  var c=document.getElementById('myList');
-  var empty=document.getElementById('emptyMsg');
-  if(list.length===0){ empty.style.display=''; return; }
-  empty.style.display='none';
-  var items=c.querySelectorAll('.my-item');
-  items.forEach(function(el){el.remove();});
-  list.forEach(function(item,idx){
-    var td=TYPE_DATA[item.type]||{icon:'✨',label:'Otro'};
-    var div=document.createElement('div'); div.className='my-item';
-    div.innerHTML=
-      '<div class="my-item-icon">'+td.icon+'</div>'
-      +'<div style="flex:1;min-width:0;">'
-        +'<div class="my-item-title">'+esc(item.title)+'</div>'
-        +'<div class="my-item-meta">'+td.label+(item.note?'':' · sin nota')+'</div>'
-        +(item.note?'<div class="my-item-note">'+esc(item.note)+'</div>':'')
-      +'</div>'
-      +'<button class="my-del" onclick="delItem('+idx+')" title="Eliminar">'
-        +'<i data-lucide="trash-2"></i>'
-      +'</button>';
-    c.appendChild(div);
-  });
-  lucide.createIcons();
-}
-
-function addItem(){
-  var title=document.getElementById('f-title').value.trim();
-  var type=document.getElementById('f-type').value;
-  var note=document.getElementById('f-note').value.trim();
-  if(!title){ alert('Escribe el nombre de la serie 🌸'); return; }
-  if(!type){ alert('Elige el tipo 🎬'); return; }
-  var list=loadList();
-  list.unshift({title:title,type:type,note:note,ts:Date.now()});
-  saveList(list);
-  document.getElementById('f-title').value='';
-  document.getElementById('f-type').value='';
-  document.getElementById('f-note').value='';
-  renderList();
-}
-
-function delItem(idx){
-  var list=loadList();
-  list.splice(idx,1);
-  saveList(list);
-  renderList();
-}
-
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
+function toggleTheme(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);localStorage.setItem('cv-theme',t);lucide.createIcons();}
+(function(){var s=localStorage.getItem('cv-theme');if(s&&s!=='light'){document.documentElement.setAttribute('data-theme',s);lucide.createIcons();}})();
+function scroll2(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+var TRACKS=[{name:'Stay With Me',from:'Chanyeol & Punch · Goblin',file:'music/01.wav'},{name:'My Destiny',from:'Lyn · My Love from the Star',file:'music/02.wav'},{name:'Can You Hear My Heart',from:'Boohwal · OST',file:'music/03.wav'},{name:'This Love',from:'Davichi · Scarlet Heart',file:'music/04.wav'},{name:'Always',from:'Yoon Mirae · Descendants of the Sun',file:'music/05.wav'},{name:'Everytime',from:'Chen · Descendants of the Sun',file:'music/06.wav'},{name:'Beautiful',from:'Crush · Goblin',file:'music/07.wav'},{name:'A Glass of Soju',from:'Lim Chang Jung · OST',file:'music/08.wav'},{name:'Spring Day',from:'BTS · You Never Walk Alone',file:'music/09.wav'},{name:'Through the Night',from:'IU · Palette',file:'music/10.wav'}];
+var audio=document.getElementById('audioEl'),curIdx=0,isPlaying=false,repeat=false;
+function renderTracks(){var c=document.getElementById('trackList');c.innerHTML='';TRACKS.forEach(function(t,i){var d=document.createElement('div');d.className='titem'+(i===curIdx?' active':'');d.innerHTML='<span class="tnum">'+(i+1)+'</span><span class="tname">'+t.name+'</span><span class="tdur">OST</span>';if(i===curIdx&&isPlaying){d.querySelector('.tnum').innerHTML='<i data-lucide="volume-2" style="width:13px;height:13px;color:var(--rose)"></i>';}d.onclick=function(){loadTrack(i);play();};c.appendChild(d);});lucide.createIcons();}
+function loadTrack(idx){curIdx=idx;var t=TRACKS[idx];audio.src=t.file;document.getElementById('playerTrack').textContent=t.name;document.getElementById('playerFrom').textContent=t.from;document.getElementById('progressBar').value=0;document.getElementById('progressBar').style.setProperty('--pct','0%');document.getElementById('timeNow').textContent='0:00';document.getElementById('timeTot').textContent='0:00';renderTracks();}
+function play(){audio.play().then(function(){isPlaying=true;document.getElementById('playIcon').setAttribute('data-lucide','pause');lucide.createIcons();renderTracks();}).catch(function(){});}
+function pause(){audio.pause();isPlaying=false;document.getElementById('playIcon').setAttribute('data-lucide','play');lucide.createIcons();renderTracks();}
+function togglePlay(){if(isPlaying)pause();else{if(!audio.src||audio.src===window.location.href)loadTrack(0);play();}}
+function prevTrack(){loadTrack((curIdx-1+TRACKS.length)%TRACKS.length);if(isPlaying)play();}
+function nextTrack(){loadTrack((curIdx+1)%TRACKS.length);if(isPlaying)play();}
+function toggleRepeat(){repeat=!repeat;document.getElementById('repeatBtn').style.color=repeat?'var(--rose)':'';}
+function seekTo(v){if(audio.duration)audio.currentTime=audio.duration*v/100;}
+function fmt(s){var m=Math.floor(s/60),sc=Math.floor(s%60);return m+':'+(sc<10?'0':'')+sc;}
+audio.addEventListener('timeupdate',function(){if(!audio.duration)return;var p=audio.currentTime/audio.duration*100;document.getElementById('progressBar').value=p;document.getElementById('progressBar').style.setProperty('--pct',p+'%');document.getElementById('timeNow').textContent=fmt(audio.currentTime);});
+audio.addEventListener('loadedmetadata',function(){document.getElementById('timeTot').textContent=fmt(audio.duration);});
+audio.addEventListener('ended',function(){if(repeat)play();else nextTrack();});
+renderTracks();
+var MOODS={llorar:{label:'Para que llores bonito 🌧️',items:[{icon:'heart',t:'Lovely Runner',d:'Vas a llorar de amor y de angustia'},{icon:'music',t:'Your Lie in April',d:'El anime que destruye corazones'},{icon:'ghost',t:'Goblin',d:'La escena final te rompe el alma'}]},emocion:{label:'Para que te emociones ⚡',items:[{icon:'sword',t:'Demon Slayer',d:'Acción pura que te pone la piel de gallina'},{icon:'trending-up',t:'Solo Leveling',d:'El despertar más épico del anime'},{icon:'mountain',t:'Attack on Titan',d:'Te cambia la perspectiva de todo'}]},amor:{label:'Para sentir mariposas 💕',items:[{icon:'plane',t:'Crash Landing on You',d:'El romance que lo tiene todo'},{icon:'gem',t:'Queen of Tears',d:'El amor que supera cualquier obstáculo'},{icon:'mail',t:'Past Lives',d:'Te hace pensar en el amor eterno'}]},reir:{label:'Para reírte mucho 😂',items:[{icon:'coffee',t:'Itaewon Class',d:'Con momentos que te sacan carcajadas'},{icon:'sparkles',t:'My Demon',d:'La dinámica entre protagonistas es adorable'},{icon:'mic',t:'BTS Variety Shows',d:'Jin solito da para horas de risa'}]},musica:{label:'Para escuchar algo increíble 🎵',items:[{icon:'music',t:'BTS – Spring Day',d:'La canción más emotiva de K-Pop'},{icon:'moon',t:'IU – Through the Night',d:'Lo-fi perfecto para cualquier noche'},{icon:'radio',t:'CLOY OST completo',d:'Melodías que te transportan a Corea'}]},epico:{label:'Para algo épico y grandioso 🔥',items:[{icon:'shield',t:'Vinland Saga S2',d:'La mejor evolución de un personaje'},{icon:'wind',t:'Frieren',d:'Épico en la emoción, no en el ruido'},{icon:'sword',t:'AoT – Guren no Yumiya',d:'El opening que hace historia'}]}};
+function pickMood(btn){document.querySelectorAll('.mbtn').forEach(function(b){b.classList.remove('on');});btn.classList.add('on');var d=MOODS[btn.getAttribute('data-mood')];document.getElementById('moodHead').textContent=d.label;var items=document.getElementById('moodItems');items.innerHTML='';d.items.forEach(function(item){var div=document.createElement('div');div.className='mritem';div.innerHTML='<i data-lucide="'+item.icon+'" class="mritem-icon"></i><div><div class="mritem-t">'+item.t+'</div><div class="mritem-d">'+item.d+'</div></div>';items.appendChild(div);});var r=document.getElementById('moodResult');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');lucide.createIcons();}
+var TD={'k-drama':{icon:'🌸',label:'K-Drama'},'anime':{icon:'⚔️',label:'Anime'},'k-pop':{icon:'🎵',label:'K-Pop'},'pelicula':{icon:'🎬',label:'Película'},'otro':{icon:'✨',label:'Otro'}};
+function loadList(){try{return JSON.parse(localStorage.getItem('cv-mylist')||'[]');}catch(e){return[];}}
+function saveList(l){localStorage.setItem('cv-mylist',JSON.stringify(l));}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderList(){var list=loadList(),c=document.getElementById('myList'),e=document.getElementById('emptyMsg');if(list.length===0){e.style.display='';return;}e.style.display='none';c.querySelectorAll('.myitem').forEach(function(el){el.remove();});list.forEach(function(item,idx){var td=TD[item.type]||{icon:'✨',label:'Otro'};var div=document.createElement('div');div.className='myitem';div.innerHTML='<div class="myitem-ico">'+td.icon+'</div><div style="flex:1;min-width:0;"><div class="myitem-t">'+esc(item.title)+'</div><div class="myitem-m">'+td.label+'</div>'+(item.note?'<div class="myitem-n">'+esc(item.note)+'</div>':'')+'</div><button class="mydel" onclick="delItem('+idx+')"><i data-lucide="trash-2"></i></button>';c.appendChild(div);});lucide.createIcons();}
+function addItem(){var title=document.getElementById('f-title').value.trim(),type=document.getElementById('f-type').value,note=document.getElementById('f-note').value.trim();if(!title){alert('Escribe el nombre 🌸');return;}if(!type){alert('Elige el tipo 🎬');return;}var list=loadList();list.unshift({title:title,type:type,note:note,ts:Date.now()});saveList(list);document.getElementById('f-title').value='';document.getElementById('f-type').value='';document.getElementById('f-note').value='';renderList();}
+function delItem(idx){var list=loadList();list.splice(idx,1);saveList(list);renderList();}
 renderList();
 </script>
 </body>
