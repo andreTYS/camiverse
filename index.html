@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>CamiVerse ✨</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -10,113 +9,105 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
 <style>
-/* ═══ TOKENS ═══ */
 :root,[data-theme="light"]{
-  --bg:#FAF4FB; --bg2:#FFF8FD; --glass:rgba(255,255,255,.75); --glass2:rgba(255,245,252,.9);
-  --gb:rgba(236,72,153,.15); --rose:#EC4899; --rose2:#F472B6; --rose3:rgba(236,72,153,.08);
-  --lilac:#8B5CF6; --lilac2:#A78BFA; --teal:#0D9488; --teal2:#2DD4BF;
-  --gold:#D97706; --gold2:#FBBF24;
-  --text:#12001F; --text2:#5B2D7E; --muted:#9B72B0;
-  --sh:rgba(192,38,211,.1); --glow:rgba(236,72,153,.3); --glow2:rgba(139,92,246,.2);
-  --card:#FFFAFE; --border:rgba(236,72,153,.12);
+  --bg:#FAF4FB;--surface:#FFF;--glass:rgba(255,255,255,.72);--gb:rgba(236,72,153,.13);
+  --rose:#EC4899;--rose2:#F472B6;--r3:rgba(236,72,153,.08);
+  --lilac:#8B5CF6;--lilac2:#A78BFA;--teal:#0D9488;--teal2:#2DD4BF;
+  --gold:#D97706;--gold2:#FBBF24;
+  --text:#12001F;--text2:#5B2D7E;--muted:#9B72B0;
+  --sh:rgba(192,38,211,.09);--glow:rgba(236,72,153,.28);--glow2:rgba(139,92,246,.2);
+  --bd:rgba(236,72,153,.13);
 }
 [data-theme="dark"]{
-  --bg:#06030D; --bg2:#0C0618; --glass:rgba(16,6,28,.8); --glass2:rgba(20,8,36,.9);
-  --gb:rgba(244,114,182,.08); --rose:#F472B6; --rose2:#FB7BC8; --rose3:rgba(244,114,182,.08);
-  --lilac:#A78BFA; --lilac2:#C084FC; --teal:#2DD4BF; --teal2:#5EEAD4;
-  --gold:#FBBF24; --gold2:#FCD34D;
-  --text:#FAF0FF; --text2:#D8B4FE; --muted:#7C5B9A;
-  --sh:rgba(0,0,0,.5); --glow:rgba(244,114,182,.4); --glow2:rgba(167,139,250,.3);
-  --card:rgba(16,6,28,.95); --border:rgba(244,114,182,.1);
+  --bg:#06030D;--surface:#0C0618;--glass:rgba(16,6,28,.78);--gb:rgba(244,114,182,.07);
+  --rose:#F472B6;--rose2:#FB7BC8;--r3:rgba(244,114,182,.07);
+  --lilac:#A78BFA;--lilac2:#C084FC;--teal:#2DD4BF;--teal2:#5EEAD4;
+  --gold:#FBBF24;--gold2:#FCD34D;
+  --text:#FAF0FF;--text2:#D8B4FE;--muted:#7C5B9A;
+  --sh:rgba(0,0,0,.45);--glow:rgba(244,114,182,.38);--glow2:rgba(167,139,250,.28);
+  --bd:rgba(244,114,182,.1);
 }
-/* ═══ RESET ═══ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;min-height:100vh;transition:background .4s,color .4s}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;min-height:100vh;transition:background .4s,color .4s;position:relative}
 ::selection{background:var(--rose);color:#fff}
-button{font-family:inherit;cursor:pointer}
-a{text-decoration:none;color:inherit}
-/* ═══ CANVAS ═══ */
-#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
-/* ═══ THEME BTN ═══ */
-.tbtn{position:fixed;top:14px;right:14px;z-index:400;width:42px;height:42px;border-radius:50%;background:var(--glass);border:1.5px solid var(--border);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;color:var(--rose);box-shadow:0 4px 20px var(--sh);transition:transform .2s,box-shadow .2s}
+/* ── MESH BG ── */
+body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+body::before{width:600px;height:600px;background:radial-gradient(circle,rgba(236,72,153,.18) 0%,transparent 70%);top:-150px;left:-150px;animation:m1 16s ease-in-out infinite}
+body::after{width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,.14) 0%,transparent 70%);bottom:-100px;right:-100px;animation:m2 20s ease-in-out infinite}
+@keyframes m1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes m2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-30px)}}
+.mesh3{position:fixed;width:300px;height:300px;background:radial-gradient(circle,rgba(45,212,191,.1) 0%,transparent 70%);top:40%;left:60%;filter:blur(60px);border-radius:50%;pointer-events:none;z-index:0;animation:m3 24s ease-in-out infinite}
+@keyframes m3{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+/* ── THEME BTN ── */
+.tbtn{position:fixed;top:14px;right:14px;z-index:500;width:42px;height:42px;border-radius:50%;background:var(--glass);border:1.5px solid var(--bd);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;color:var(--rose);box-shadow:0 4px 20px var(--sh);transition:transform .2s,box-shadow .2s;cursor:pointer}
 .tbtn:hover{transform:scale(1.1);box-shadow:0 6px 28px var(--glow)}
 .tbtn svg{width:17px;height:17px}
 [data-theme="dark"] .i-moon{display:none}
 [data-theme="light"] .i-sun{display:none}
-/* ═══ WRAP ═══ */
+/* ── LAYOUT ── */
 .wrap{max-width:580px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
-/* ═══ HERO ═══ */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 20px 80px;text-align:center;overflow:hidden;z-index:1}
-.orb{position:absolute;border-radius:50%;filter:blur(72px);pointer-events:none;animation:orbf ease-in-out infinite}
-.o1{width:420px;height:420px;background:radial-gradient(circle,rgba(236,72,153,.24),transparent 70%);top:-100px;left:-100px;animation-duration:14s}
-.o2{width:360px;height:360px;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 70%);bottom:-60px;right:-80px;animation-duration:18s;animation-delay:-7s}
-.o3{width:240px;height:240px;background:radial-gradient(circle,rgba(45,212,191,.15),transparent 70%);top:50%;left:60%;animation-duration:22s;animation-delay:-11s}
-@keyframes orbf{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(24px,-28px) scale(1.06)}70%{transform:translate(-16px,18px) scale(.94)}}
+.sec{padding:68px 0 0}
+/* ── HERO ── */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 20px 80px;text-align:center;z-index:1}
 /* avatar */
-.avwrap{position:relative;display:inline-block;margin-bottom:24px}
-.avring{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,var(--rose),var(--lilac),var(--teal2),var(--rose2),var(--lilac2),var(--rose));animation:spin 5s linear infinite;filter:blur(1px)}
-.avinner{position:absolute;inset:-3px;border-radius:50%;background:var(--bg)}
-.avcir{width:144px;height:144px;border-radius:50%;position:relative;z-index:1;overflow:hidden;box-shadow:0 0 60px var(--glow),0 16px 48px var(--sh)}
+.avwrap{position:relative;display:inline-block;margin-bottom:22px}
+.avring{position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,var(--rose),var(--lilac),var(--teal2),var(--rose2),var(--lilac2),var(--rose));animation:spin 5s linear infinite;filter:blur(1.5px)}
+.avfill{position:absolute;inset:-3px;border-radius:50%;background:var(--bg)}
+.avcir{width:144px;height:144px;border-radius:50%;position:relative;z-index:1;overflow:hidden;box-shadow:0 0 56px var(--glow),0 16px 48px var(--sh)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.bunny{position:absolute;right:-90px;bottom:-8px;animation:bunb 3.5s ease-in-out infinite;filter:drop-shadow(0 8px 24px var(--glow));z-index:3}
-@keyframes bunb{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
-/* eyebrow */
-.eyebrow-pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);background:var(--glass);border:1px solid var(--border);border-radius:50px;padding:5px 14px;backdrop-filter:blur(10px);margin-bottom:16px}
-.eyebrow-pill svg{width:11px;height:11px;color:var(--rose)}
-/* title */
-.h-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,15vw,88px);font-weight:900;letter-spacing:-4px;line-height:.88;margin-bottom:14px}
-.h-title .c1{color:var(--rose)}.h-title .c2{color:var(--lilac)}
-/* sub */
-.h-sub{font-size:15px;line-height:1.8;color:var(--text2);max-width:300px;margin:0 auto 24px;font-weight:400}
+.bunny{position:absolute;right:-88px;bottom:-8px;animation:bb 3.5s ease-in-out infinite;filter:drop-shadow(0 8px 24px var(--glow));z-index:3}
+@keyframes bb{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+/* text */
+.h-eye{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);background:var(--glass);border:1px solid var(--bd);border-radius:50px;padding:5px 14px;backdrop-filter:blur(10px);margin-bottom:14px}
+.h-eye svg{width:11px;height:11px;color:var(--rose)}
+.h-tit{font-family:'Space Grotesk',sans-serif;font-size:clamp(54px,16vw,92px);font-weight:900;letter-spacing:-4.5px;line-height:.86;margin-bottom:14px}
+.h-tit .c1{color:var(--rose)}.h-tit .c2{color:var(--lilac)}
+.h-sub{font-size:15px;line-height:1.8;color:var(--text2);max-width:300px;margin:0 auto 22px}
 .h-sub b{color:var(--text);font-weight:700}
-/* tags */
-.htags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:28px}
-.htag{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:50px;font-size:11px;font-weight:700;border:1.5px solid;transition:transform .2s;cursor:default}
+.htags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:26px}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:50px;font-size:11px;font-weight:700;border:1.5px solid;cursor:default;transition:transform .2s}
 .htag:hover{transform:translateY(-2px)}
 .htag svg{width:10px;height:10px}
-/* ctas */
 .hcta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.btn-g{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--rose),var(--lilac));box-shadow:0 8px 28px var(--glow);border:none;transition:transform .2s,box-shadow .2s}
+.btn-g{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--rose),var(--lilac));box-shadow:0 8px 28px var(--glow);border:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn-g:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 44px var(--glow)}
 .btn-g svg{width:15px;height:15px}
-.btn-o{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--rose);background:var(--glass);border:1.5px solid var(--border);backdrop-filter:blur(10px);transition:transform .2s,background .2s}
-.btn-o:hover{transform:translateY(-3px);background:var(--rose3)}
+.btn-o{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:50px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--rose);background:var(--glass);border:1.5px solid var(--bd);backdrop-filter:blur(10px);cursor:pointer;transition:transform .2s,background .2s}
+.btn-o:hover{transform:translateY(-3px);background:var(--r3)}
 .btn-o svg{width:15px;height:15px}
-/* scroll cue */
 .scue{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;animation:scuep 2.5s ease-in-out infinite}
-.scue-line{width:1px;height:36px;background:linear-gradient(to bottom,transparent,var(--rose),transparent)}
+.scue-line{width:1px;height:34px;background:linear-gradient(to bottom,transparent,var(--rose),transparent)}
 .scue-t{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
 @keyframes scuep{0%,100%{opacity:.4}50%{opacity:1}}
-/* ═══ SECTIONS ═══ */
-.sec{padding:72px 0 0}
-.sec-eyebrow{display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
-.sec-eyebrow svg{width:12px;height:12px}
-.sec-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,7vw,36px);font-weight:900;letter-spacing:-1.5px;line-height:.95;margin-bottom:22px}
-/* glass card */
-.gc{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1.5px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 8px 40px var(--sh),inset 0 1px 0 rgba(255,255,255,.2)}
-/* ═══ STATS ═══ */
-.stats{display:flex;justify-content:space-around;padding:18px 0;margin-bottom:52px}
-.stat-n{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--rose),var(--lilac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center}
-.stat-l{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.5px;margin-top:2px;text-align:center}
-/* ═══ QUOTE ═══ */
-.qcard{padding:24px;margin-bottom:52px;position:relative}
-.qcard::after{content:'"';position:absolute;bottom:-12px;right:20px;font-size:100px;line-height:1;font-family:Georgia,serif;background:linear-gradient(135deg,var(--rose),var(--lilac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.15;pointer-events:none}
-.qtop{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+/* ── GLASS CARD ── */
+.gc{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1.5px solid var(--bd);border-radius:22px;overflow:hidden;box-shadow:0 8px 40px var(--sh),inset 0 1px 0 rgba(255,255,255,.18)}
+/* ── STATS ── */
+.stats{display:flex;justify-content:space-around;padding:18px 0;margin-bottom:50px}
+.sn{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--rose),var(--lilac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center}
+.sl{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.5px;margin-top:2px;text-align:center}
+/* ── SECTION HEADER ── */
+.sec-eye{display:flex;align-items:center;gap:7px;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:7px}
+.sec-eye svg{width:12px;height:12px}
+.sec-tit{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,7vw,36px);font-weight:900;letter-spacing:-1.5px;line-height:.95;margin-bottom:20px}
+/* ── QUOTE ── */
+.qcard{padding:22px;margin-bottom:50px;position:relative}
+.qcard::after{content:'"';position:absolute;bottom:-14px;right:18px;font-size:96px;line-height:1;font-family:Georgia,serif;background:linear-gradient(135deg,var(--rose),var(--lilac));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.14;pointer-events:none}
+.qtop{display:flex;align-items:center;gap:13px;margin-bottom:12px}
 .qav{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--rose);overflow:hidden;flex-shrink:0;box-shadow:0 0 18px var(--glow)}
 .qname{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800}
 .qrole{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
 .qrole::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--teal2)}
 .qtxt{font-size:14px;line-height:1.85;color:var(--text2);font-style:italic}
 .qtxt b{color:var(--rose);font-style:normal;font-weight:700}
-/* ═══ REC CARDS ═══ */
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:68px}
-.rcard{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;border:1.5px solid var(--border);box-shadow:0 6px 28px var(--sh);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;transform-style:preserve-3d}
-.rcard:hover{transform:scale(1.04) translateY(-5px);box-shadow:0 20px 50px var(--sh),0 0 36px var(--glow)}
+/* ── SHOW CARDS ── */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:66px}
+.rcard{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;border:1.5px solid var(--bd);box-shadow:0 6px 28px var(--sh);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;transform-style:preserve-3d}
+.rcard:hover{transform:scale(1.04) translateY(-6px);box-shadow:0 22px 52px var(--sh),0 0 36px var(--glow)}
 .rcov{aspect-ratio:.7;position:relative;overflow:hidden}
 .rcov-bg{position:absolute;inset:0;transition:transform .4s}
-.rcard:hover .rcov-bg{transform:scale(1.08)}
-.rgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.25) 55%,transparent 100%)}
+.rcard:hover .rcov-bg{transform:scale(1.07)}
+.rgrad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.97) 0%,rgba(0,0,0,.2) 55%,transparent 100%)}
 .rbadge{position:absolute;top:9px;left:9px;padding:3px 9px;border-radius:9px;font-size:8px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;backdrop-filter:blur(6px)}
 .rfav{position:absolute;top:9px;right:9px;font-size:18px;animation:hbeat 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,100,150,.5))}
 @keyframes hbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.3)}30%{transform:scale(1)}45%{transform:scale(1.18)}60%{transform:scale(1)}}
@@ -124,50 +115,64 @@ a{text-decoration:none;color:inherit}
 .rstars{display:flex;gap:2px;margin-bottom:5px}
 .rstars svg{width:9px;height:9px;fill:var(--gold2);color:var(--gold2)}
 .rtit{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:800;line-height:1.2;margin-bottom:3px;color:#fff}
-.rnote{font-size:9px;color:rgba(255,255,255,.6);line-height:1.5;font-style:italic}
-/* ═══ MUSIC PLAYER ═══ */
-.player-sec{margin-bottom:68px}
-.player-card{padding:0}
-/* header */
-.ph{background:linear-gradient(135deg,rgba(236,72,153,.14),rgba(139,92,246,.1));padding:20px 20px 0;border-bottom:1px solid var(--border)}
+.rnote{font-size:9px;color:rgba(255,255,255,.58);line-height:1.5;font-style:italic}
+/* ── MUSIC PLAYER ── */
+.player-sec{margin-bottom:66px}
+.pcard{padding:0}
+.ph{background:linear-gradient(135deg,rgba(236,72,153,.12),rgba(139,92,246,.08));padding:20px 20px 0;border-bottom:1px solid var(--bd)}
 .pcover{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.part{width:62px;height:62px;border-radius:14px;background:linear-gradient(135deg,var(--rose),var(--lilac));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 22px var(--glow);position:relative;overflow:hidden}
-.part svg{width:26px;height:26px;color:#fff;position:relative;z-index:1}
-.part::after{content:'';position:absolute;inset:0;background:conic-gradient(from var(--rot,0deg),transparent 270deg,rgba(255,255,255,.2) 360deg);animation:artS 3s linear infinite}
-@keyframes artS{to{--rot:360deg}}
-@property --rot{syntax:'<angle>';initial-value:0deg;inherits:false}
+/* rotating disc */
+.pdisc{width:64px;height:64px;border-radius:50%;flex-shrink:0;position:relative;box-shadow:0 6px 22px var(--glow)}
+.pdisc-inner{width:100%;height:100%;border-radius:50%;background:conic-gradient(from 0deg,var(--rose) 0%,var(--lilac) 25%,var(--teal2) 50%,var(--rose2) 75%,var(--rose) 100%);display:flex;align-items:center;justify-content:center}
+.pdisc-inner.spinning{animation:discSpin 4s linear infinite}
+@keyframes discSpin{to{transform:rotate(360deg)}}
+.pdisc-hole{width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.pdisc-hole svg{width:10px;height:10px;color:var(--rose)}
 .ptrack{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pfrom{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* visualizer */
-#vizCanvas{width:100%;height:44px;display:block;margin-bottom:4px}
+/* CSS equalizer */
+.eq-wrap{display:flex;align-items:flex-end;gap:2px;height:36px;margin-bottom:4px;padding:0 2px}
+.eq-bar{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--rose),var(--lilac));opacity:.35;min-height:3px;transition:height .15s}
+.eq-wrap.playing .eq-bar{opacity:1}
+.eq-wrap.playing .eq-bar:nth-child(1){animation:eq 0.9s ease-in-out infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(2){animation:eq 0.7s ease-in-out .1s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(3){animation:eq 1.1s ease-in-out .2s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(4){animation:eq 0.8s ease-in-out .05s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(5){animation:eq 1.3s ease-in-out .15s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(6){animation:eq 0.6s ease-in-out .25s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(7){animation:eq 1.0s ease-in-out .08s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(8){animation:eq 0.75s ease-in-out .18s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(9){animation:eq 1.2s ease-in-out .03s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(10){animation:eq 0.85s ease-in-out .22s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(11){animation:eq 0.95s ease-in-out .12s infinite alternate}
+.eq-wrap.playing .eq-bar:nth-child(12){animation:eq 0.65s ease-in-out .3s infinite alternate}
+@keyframes eq{from{height:4px}to{height:28px}}
 /* controls */
 .pctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px}
-.ctrl{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1.5px solid var(--border);backdrop-filter:blur(8px);transition:all .2s;color:var(--text2)}
+.ctrl{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1.5px solid var(--bd);backdrop-filter:blur(8px);cursor:pointer;transition:all .2s;color:var(--text2)}
 .ctrl:hover{border-color:var(--rose);color:var(--rose);transform:scale(1.1)}
 .ctrl svg{width:15px;height:15px}
-.ctrl-play{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lilac));border:none;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 26px var(--glow);transition:transform .2s,box-shadow .2s}
+.ctrl-play{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lilac));border:none;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 26px var(--glow);cursor:pointer;transition:transform .2s,box-shadow .2s}
 .ctrl-play:hover{transform:scale(1.08);box-shadow:0 14px 38px var(--glow)}
 .ctrl-play svg{width:22px;height:22px}
-/* progress */
 .pprog{padding:0 20px 16px}
-.pbar-wrap{position:relative;height:5px;background:var(--border);border-radius:10px;overflow:hidden;margin-bottom:5px}
+.pbar-wrap{position:relative;height:5px;background:var(--bd);border-radius:10px;overflow:hidden;margin-bottom:5px}
 .pbar-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--rose),var(--lilac));border-radius:10px;transition:width .1s linear;width:0%}
 .pbar-input{position:absolute;inset:-4px 0;opacity:0;cursor:pointer;width:100%}
 .ptimes{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:600}
-/* track list */
 .tlist{padding:8px}
 .titem{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;cursor:pointer;transition:background .15s}
-.titem:hover,.titem.active{background:var(--rose3)}
+.titem:hover,.titem.active{background:var(--r3)}
 .tnum{width:20px;text-align:center;font-size:11px;color:var(--muted);flex-shrink:0;font-weight:700}
 .titem.active .tnum{color:var(--rose)}
 .tname{flex:1;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .titem.active .tname{color:var(--rose);font-weight:800}
 .tfrom{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
-/* ═══ MOOD ═══ */
-.mood-sec{margin-bottom:68px}
+/* ── MOOD ── */
+.mood-sec{margin-bottom:66px}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
-.mbtn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 8px;border-radius:16px;background:var(--glass);border:1.5px solid var(--border);backdrop-filter:blur(10px);cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
-.mbtn:hover,.mbtn.on{border-color:var(--rose);background:var(--rose3);transform:translateY(-3px) scale(1.03);box-shadow:0 8px 26px var(--glow)}
+.mbtn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 8px;border-radius:16px;background:var(--glass);border:1.5px solid var(--bd);backdrop-filter:blur(10px);cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.mbtn:hover,.mbtn.on{border-color:var(--rose);background:var(--r3);transform:translateY(-3px) scale(1.03);box-shadow:0 8px 26px var(--glow)}
 .micon{width:28px;height:28px;color:var(--muted);transition:color .2s}
 .mbtn.on .micon,.mbtn:hover .micon{color:var(--rose)}
 .mlbl{font-size:10px;font-weight:700;color:var(--muted)}
@@ -177,41 +182,41 @@ a{text-decoration:none;color:inherit}
 @keyframes fadeU{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .mcard{padding:18px}
 .mhead{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.mitem{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--glass);border:1px solid var(--border);border-radius:13px;margin-bottom:8px;transition:transform .2s}
+.mitem{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--glass);border:1px solid var(--bd);border-radius:13px;margin-bottom:8px;transition:transform .2s}
 .mitem:hover{transform:translateX(4px)}
 .mitem:last-child{margin-bottom:0}
-.mico{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--rose3),rgba(139,92,246,.08));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mico{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--r3),rgba(139,92,246,.07));display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .mico svg{width:17px;height:17px;color:var(--rose)}
 .mt{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:800}
 .md{font-size:10px;color:var(--muted);margin-top:2px}
-/* ═══ FEATURES ═══ */
-.feat-sec{margin-bottom:68px}
+/* ── FEATURES ── */
+.feat-sec{margin-bottom:66px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.fcard{padding:20px 16px;display:flex;flex-direction:column;gap:11px;background:var(--glass);backdrop-filter:blur(16px);border:1.5px solid var(--border);border-radius:20px;box-shadow:0 4px 18px var(--sh);transition:all .25s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
+.fcard{padding:20px 16px;display:flex;flex-direction:column;gap:11px;background:var(--glass);backdrop-filter:blur(16px);border:1.5px solid var(--bd);border-radius:20px;box-shadow:0 4px 18px var(--sh);cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);text-decoration:none;color:inherit}
 .fcard:hover{transform:translateY(-5px) scale(1.02);border-color:var(--rose);box-shadow:0 16px 44px var(--sh),0 0 28px var(--glow)}
 .fiw{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(236,72,153,.1),rgba(139,92,246,.08));border:1.5px solid rgba(236,72,153,.16);transition:all .25s}
 .fcard:hover .fiw{background:linear-gradient(135deg,var(--rose),var(--lilac));border-color:transparent;box-shadow:0 6px 18px var(--glow)}
 .fiw svg{width:21px;height:21px;color:var(--rose);transition:color .2s}
 .fcard:hover .fiw svg{color:#fff}
-.fn{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;letter-spacing:-.2px}
+.fn{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800}
 .fd{font-size:11px;color:var(--muted);line-height:1.6}
-/* ═══ LISTA ═══ */
-.lista-sec{margin-bottom:68px}
+/* ── LISTA ── */
+.lista-sec{margin-bottom:66px}
 .aform-card{padding:20px;margin-bottom:18px}
 .fg{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
 .fw{position:relative}
 .ficon{position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
 .ficon svg{width:13px;height:13px}
-.aform input,.aform select,.aform textarea{width:100%;background:var(--glass);border:1.5px solid var(--border);backdrop-filter:blur(8px);border-radius:13px;padding:11px 13px 11px 36px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+.aform input,.aform select,.aform textarea{width:100%;background:var(--glass);border:1.5px solid var(--bd);backdrop-filter:blur(8px);border-radius:13px;padding:11px 13px 11px 36px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
 .aform textarea{padding-left:13px;resize:none;height:68px}
 .aform input:focus,.aform select:focus,.aform textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(236,72,153,.1)}
 .aform select option{background:var(--bg);color:var(--text)}
-.abtn{width:100%;padding:13px;background:linear-gradient(135deg,var(--rose),var(--lilac));border-radius:13px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border:none;color:#fff;box-shadow:0 8px 24px var(--glow);transition:transform .2s,box-shadow .2s}
+.abtn{width:100%;padding:13px;background:linear-gradient(135deg,var(--rose),var(--lilac));border-radius:13px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border:none;color:#fff;box-shadow:0 8px 24px var(--glow);cursor:pointer;transition:transform .2s,box-shadow .2s}
 .abtn:hover{transform:translateY(-2px);box-shadow:0 14px 36px var(--glow)}
 .abtn svg{width:15px;height:15px}
 .mylist{display:flex;flex-direction:column;gap:10px}
-.myitem{display:flex;align-items:center;gap:13px;padding:13px 15px;background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--border);border-radius:16px;animation:fadeU .3s;box-shadow:0 4px 14px var(--sh)}
-.myitem-ico{width:44px;height:44px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,var(--rose3),rgba(139,92,246,.07))}
+.myitem{display:flex;align-items:center;gap:13px;padding:13px 15px;background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--bd);border-radius:16px;animation:fadeU .3s;box-shadow:0 4px 14px var(--sh)}
+.myitem-ico{width:44px;height:44px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,var(--r3),rgba(139,92,246,.07))}
 .myitem-t{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:800}
 .myitem-m{font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
 .myitem-n{font-size:11px;color:var(--text2);font-style:italic;margin-top:4px;line-height:1.5}
@@ -222,13 +227,13 @@ a{text-decoration:none;color:inherit}
 .empty svg{width:36px;height:36px;margin:0 auto 10px;display:block;opacity:.2}
 .empty-t{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
 .empty-s{font-size:12px;line-height:1.6}
-/* ═══ FOOTER ═══ */
+/* ── FOOTER ── */
 footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
-.fline{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin-bottom:32px}
+.fline{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--bd),transparent);margin-bottom:30px}
 .flogo{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:900;letter-spacing:-1.5px;margin-bottom:7px}
 .flogo .c1{color:var(--rose)}.flogo .c2{color:var(--lilac)}
 .fsub{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.8}
-.fdev{display:inline-flex;align-items:center;gap:6px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--text2);border:1.5px solid var(--border);border-radius:50px;padding:7px 15px;background:var(--glass);backdrop-filter:blur(10px)}
+.fdev{display:inline-flex;align-items:center;gap:6px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:800;color:var(--text2);border:1.5px solid var(--bd);border-radius:50px;padding:7px 15px;background:var(--glass);backdrop-filter:blur(10px)}
 .fdev svg{width:12px;height:12px;color:var(--rose)}
 .ficons{display:flex;gap:14px;justify-content:center;margin-top:16px}
 .ficons svg{width:17px;height:17px;color:var(--muted);cursor:pointer;transition:all .2s}
@@ -236,7 +241,7 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
 </style>
 </head>
 <body>
-<canvas id="bgCanvas"></canvas>
+<div class="mesh3"></div>
 <button class="tbtn" onclick="toggleTheme()">
   <i data-lucide="sun" class="i-sun"></i>
   <i data-lucide="moon" class="i-moon"></i>
@@ -244,10 +249,8 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="avwrap" id="avwrap">
-    <div class="avring"></div>
-    <div class="avinner"></div>
+    <div class="avring"></div><div class="avfill"></div>
     <div class="avcir">
       <svg viewBox="0 0 144 144" xmlns="http://www.w3.org/2000/svg" width="144" height="144">
         <defs>
@@ -291,8 +294,8 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
       </svg>
     </div>
   </div>
-  <div class="eyebrow-pill"><i data-lucide="sparkles"></i> el universo de camila</div>
-  <h1 class="h-title" id="htitle"><span class="c1">Cami</span><span class="c2">Verse</span></h1>
+  <div class="h-eye"><i data-lucide="sparkles"></i> el universo de camila</div>
+  <h1 class="h-tit" id="htit"><span class="c1">Cami</span><span class="c2">Verse</span></h1>
   <p class="h-sub">K-Dramas, Anime y K-Pop — todo lo que me hace <b>llorar, reír y sentir mariposas</b> 🦋</p>
   <div class="htags">
     <div class="htag" style="color:#EC4899;border-color:rgba(236,72,153,.22);background:rgba(236,72,153,.07)"><i data-lucide="heart" style="width:10px;height:10px"></i> K-Drama</div>
@@ -310,10 +313,10 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
 <!-- STATS -->
 <div class="wrap">
   <div class="stats gc">
-    <div><div class="stat-n" data-count="10">10</div><div class="stat-l">OSTs</div></div>
-    <div><div class="stat-n" data-count="4">4</div><div class="stat-l">Favoritos</div></div>
-    <div><div class="stat-n" data-count="6">6</div><div class="stat-l">Moods</div></div>
-    <div><div class="stat-n" data-count="2024">2024</div><div class="stat-l">Desde</div></div>
+    <div><div class="sn" data-count="10">10</div><div class="sl">OSTs</div></div>
+    <div><div class="sn" data-count="4">4</div><div class="sl">Favoritos</div></div>
+    <div><div class="sn" data-count="6">6</div><div class="sl">Moods</div></div>
+    <div><div class="sn" data-count="2024">2024</div><div class="sl">Desde</div></div>
   </div>
 </div>
 
@@ -322,10 +325,7 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
   <div class="qcard gc">
     <div class="qtop">
       <div class="qav"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" width="44" height="44"><circle cx="22" cy="22" r="22" fill="#F9C8E8"/><ellipse cx="22" cy="18" rx="9" ry="10" fill="#FFD8BB"/><ellipse cx="22" cy="13" rx="10" ry="9" fill="#2C1A4E"/><ellipse cx="22" cy="39" rx="15" ry="10" fill="#E8A0C8"/></svg></div>
-      <div>
-        <div class="qname">Camila ✨</div>
-        <div class="qrole">@camiverse · creadora &amp; fan eternal</div>
-      </div>
+      <div><div class="qname">Camila ✨</div><div class="qrole">@camiverse · creadora &amp; fan eternal</div></div>
     </div>
     <p class="qtxt">"Los K-Dramas me enseñaron que el amor puede ser <b>épico y cotidiano</b> al mismo tiempo. Esta página es mi forma de compartir esa magia con ustedes 🌸"</p>
   </div>
@@ -333,26 +333,137 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
 
 <!-- RECOMIENDA -->
 <div class="wrap sec" id="rec">
-  <div class="sec-eyebrow" style="color:var(--rose)"><i data-lucide="star"></i> Cami recomienda</div>
-  <h2 class="sec-title">Mis favoritos<br>del momento</h2>
+  <div class="sec-eye" style="color:var(--rose)"><i data-lucide="star"></i> Cami recomienda</div>
+  <h2 class="sec-tit">Mis favoritos<br>del momento</h2>
   <div class="rgrid">
-    <div class="rcard">
-      <div class="rcov"><div class="rcov-bg"><svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="rg1" cx="40%" cy="35%"><stop offset="0%" stop-color="#EC4899" stop-opacity=".6"/><stop offset="100%" stop-color="#150520" stop-opacity="0"/></radialGradient></defs><rect width="110" height="157" fill="#2D0820"/><circle cx="55" cy="58" r="45" fill="url(#rg1)"/><circle cx="55" cy="58" r="22" fill="rgba(244,114,182,.4)"/><circle cx="55" cy="58" r="10" fill="rgba(255,255,255,.35)"/></svg></div><div class="rgrad"></div></div>
+    <!-- Lovely Runner -->
+    <div class="rcard" id="rc0">
+      <div class="rcov"><div class="rcov-bg">
+        <svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2D0820"/><stop offset="100%" stop-color="#4A0E35"/></linearGradient></defs>
+          <rect width="110" height="157" fill="url(#lg1)"/>
+          <!-- light rays -->
+          <circle cx="55" cy="45" r="55" fill="rgba(236,72,153,.18)"/>
+          <circle cx="55" cy="45" r="35" fill="rgba(236,72,153,.22)"/>
+          <circle cx="55" cy="45" r="18" fill="rgba(255,180,210,.35)"/>
+          <!-- girl silhouette running -->
+          <ellipse cx="55" cy="30" rx="8" ry="8" fill="rgba(255,210,230,.7)"/>
+          <path d="M50,38 Q55,42 60,38 L63,60 Q58,65 55,70 Q52,65 47,60Z" fill="rgba(255,180,210,.6)"/>
+          <path d="M55,70 L50,90 Q48,95 45,100" stroke="rgba(255,180,210,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M55,70 L60,90 Q63,95 67,100" stroke="rgba(255,180,210,.55)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- arms -->
+          <path d="M50,45 Q40,52 36,58" stroke="rgba(255,180,210,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M60,45 Q70,48 74,52" stroke="rgba(255,180,210,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- hearts floating -->
+          <text x="22" y="68" font-size="10" fill="rgba(255,150,190,.55)">♥</text>
+          <text x="80" y="52" font-size="8" fill="rgba(255,150,190,.45)">♥</text>
+          <text x="72" y="80" font-size="6" fill="rgba(255,150,190,.35)">♥</text>
+          <!-- glow bottom -->
+          <rect x="0" y="100" width="110" height="57" fill="url(#rg1b)"/>
+          <defs><linearGradient id="rg1b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="rgba(45,8,32,0)"/><stop offset="100%" stop-color="#2D0820"/></linearGradient></defs>
+        </svg>
+      </div><div class="rgrad"></div></div>
       <div class="rbadge" style="background:linear-gradient(135deg,rgba(236,72,153,.85),rgba(139,92,246,.7))">★ TOP 1</div><div class="rfav">💗</div>
       <div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Lovely Runner</div><div class="rnote">Me lloré 4 capítulos seguidos</div></div>
     </div>
-    <div class="rcard">
-      <div class="rcov"><div class="rcov-bg"><svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="rg2" cx="60%" cy="35%"><stop offset="0%" stop-color="#8B5CF6" stop-opacity=".6"/><stop offset="100%" stop-color="#030008" stop-opacity="0"/></radialGradient></defs><rect width="110" height="157" fill="#070012"/><circle cx="55" cy="58" r="45" fill="url(#rg2)"/><circle cx="55" cy="58" r="22" fill="rgba(167,139,250,.35)"/><circle cx="55" cy="58" r="10" fill="rgba(255,255,255,.3)"/></svg></div><div class="rgrad"></div></div>
+    <!-- Goblin -->
+    <div class="rcard" id="rc1">
+      <div class="rcov"><div class="rcov-bg">
+        <svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#070012"/><stop offset="100%" stop-color="#0E0025"/></linearGradient></defs>
+          <rect width="110" height="157" fill="url(#lg2)"/>
+          <!-- glowing orbs -->
+          <circle cx="55" cy="50" r="50" fill="rgba(139,92,246,.14)"/>
+          <circle cx="55" cy="50" r="30" fill="rgba(139,92,246,.18)"/>
+          <!-- tall man silhouette (goblin) -->
+          <ellipse cx="55" cy="28" rx="10" ry="10" fill="rgba(200,180,255,.65)"/>
+          <path d="M48,38 Q55,44 62,38 L65,80 Q60,85 55,90 Q50,85 45,80Z" fill="rgba(180,160,240,.5)"/>
+          <!-- coat flowing -->
+          <path d="M48,38 L38,100 Q36,108 34,115" stroke="rgba(160,130,220,.4)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M62,38 L72,100 Q74,108 76,115" stroke="rgba(160,130,220,.4)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <!-- legs -->
+          <path d="M55,90 L50,120" stroke="rgba(180,160,240,.5)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M55,90 L60,120" stroke="rgba(180,160,240,.5)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- sword -->
+          <line x1="68" y1="20" x2="68" y2="90" stroke="rgba(200,180,255,.7)" stroke-width="2"/>
+          <path d="M62,22 L74,22 L68,15Z" fill="rgba(255,220,100,.5)"/>
+          <!-- floating petals -->
+          <ellipse cx="28" cy="60" rx="5" ry="2" fill="rgba(220,180,255,.3)" transform="rotate(-30 28 60)"/>
+          <ellipse cx="85" cy="40" rx="4" ry="2" fill="rgba(220,180,255,.25)" transform="rotate(20 85 40)"/>
+          <ellipse cx="90" cy="80" rx="3" ry="1.5" fill="rgba(220,180,255,.2)" transform="rotate(-10 90 80)"/>
+          <defs><linearGradient id="rg2b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="rgba(7,0,18,0)"/><stop offset="100%" stop-color="#070012"/></linearGradient></defs>
+          <rect x="0" y="100" width="110" height="57" fill="url(#rg2b)"/>
+        </svg>
+      </div><div class="rgrad"></div></div>
       <div class="rbadge" style="background:linear-gradient(135deg,rgba(139,92,246,.85),rgba(192,132,252,.7))">CLÁSICO</div><div class="rfav">💜</div>
       <div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Goblin</div><div class="rnote">El OST me destruyó el corazón</div></div>
     </div>
-    <div class="rcard">
-      <div class="rcov"><div class="rcov-bg"><svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="rg3" cx="50%" cy="35%"><stop offset="0%" stop-color="#EF4444" stop-opacity=".6"/><stop offset="100%" stop-color="#100300" stop-opacity="0"/></radialGradient></defs><rect width="110" height="157" fill="#120400"/><circle cx="55" cy="58" r="45" fill="url(#rg3)"/><circle cx="55" cy="58" r="22" fill="rgba(239,68,68,.35)"/><circle cx="55" cy="58" r="10" fill="rgba(255,180,100,.4)"/></svg></div><div class="rgrad"></div></div>
+    <!-- Demon Slayer -->
+    <div class="rcard" id="rc2">
+      <div class="rcov"><div class="rcov-bg">
+        <svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#120400"/><stop offset="100%" stop-color="#200800"/></linearGradient></defs>
+          <rect width="110" height="157" fill="url(#lg3)"/>
+          <circle cx="55" cy="50" r="50" fill="rgba(239,68,68,.12)"/>
+          <circle cx="55" cy="50" r="28" fill="rgba(239,68,68,.16)"/>
+          <!-- warrior silhouette -->
+          <ellipse cx="55" cy="28" rx="9" ry="9" fill="rgba(255,200,160,.6)"/>
+          <!-- hair spikes -->
+          <path d="M46,22 Q44,14 42,10 Q46,16 47,20" fill="rgba(0,0,0,.8)"/>
+          <path d="M55,20 Q55,12 55,8 Q57,14 56,20" fill="rgba(0,0,0,.8)"/>
+          <path d="M64,22 Q66,14 68,10 Q64,16 63,20" fill="rgba(0,0,0,.8)"/>
+          <!-- haori cloak (checkered suggestion) -->
+          <path d="M46,37 Q55,42 64,37 L70,80 Q62,88 55,95 Q48,88 40,80Z" fill="rgba(220,60,60,.45)"/>
+          <path d="M46,37 L38,100 Q36,110 33,118" stroke="rgba(255,100,80,.35)" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M64,37 L72,100 Q74,110 77,118" stroke="rgba(255,100,80,.35)" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <!-- legs -->
+          <path d="M50,95 L46,125" stroke="rgba(220,60,60,.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M60,95 L64,125" stroke="rgba(220,60,60,.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- sword horizontal slash effect -->
+          <path d="M15,70 Q40,65 95,72" stroke="rgba(255,200,100,.5)" stroke-width="1.5" fill="none"/>
+          <path d="M18,74 Q42,69 92,76" stroke="rgba(255,255,255,.2)" stroke-width=".8" fill="none"/>
+          <!-- flames -->
+          <path d="M20,140 Q22,128 24,120 Q26,128 25,135 Q28,120 32,110 Q34,122 30,135" fill="rgba(239,68,68,.35)"/>
+          <path d="M78,140 Q80,128 82,120 Q84,128 83,135 Q86,120 90,110 Q92,122 88,135" fill="rgba(239,68,68,.3)"/>
+          <defs><linearGradient id="rg3b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="rgba(18,4,0,0)"/><stop offset="100%" stop-color="#120400"/></linearGradient></defs>
+          <rect x="0" y="100" width="110" height="57" fill="url(#rg3b)"/>
+        </svg>
+      </div><div class="rgrad"></div></div>
       <div class="rbadge" style="background:linear-gradient(135deg,rgba(239,68,68,.85),rgba(249,115,22,.7))">ANIME</div><div class="rfav">🔥</div>
       <div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Demon Slayer</div><div class="rnote">Tanjiro me hizo creer en la bondad</div></div>
     </div>
-    <div class="rcard">
-      <div class="rcov"><div class="rcov-bg"><svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="rg4" cx="50%" cy="35%"><stop offset="0%" stop-color="#2DD4BF" stop-opacity=".5"/><stop offset="100%" stop-color="#020F0D" stop-opacity="0"/></radialGradient></defs><rect width="110" height="157" fill="#020F0C"/><circle cx="55" cy="58" r="45" fill="url(#rg4)"/><circle cx="55" cy="58" r="22" fill="rgba(45,212,191,.3)"/><circle cx="55" cy="58" r="10" fill="rgba(255,255,255,.35)"/></svg></div><div class="rgrad"></div></div>
+    <!-- Frieren -->
+    <div class="rcard" id="rc3">
+      <div class="rcov"><div class="rcov-bg">
+        <svg viewBox="0 0 110 157" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#020F0C"/><stop offset="100%" stop-color="#061A18"/></linearGradient></defs>
+          <rect width="110" height="157" fill="url(#lg4)"/>
+          <circle cx="55" cy="50" r="50" fill="rgba(45,212,191,.1)"/>
+          <circle cx="55" cy="50" r="28" fill="rgba(45,212,191,.14)"/>
+          <!-- elf ears visible -->
+          <path d="M36,30 Q28,26 26,30 Q30,34 36,32" fill="rgba(220,255,250,.6)"/>
+          <path d="M74,30 Q82,26 84,30 Q80,34 74,32" fill="rgba(220,255,250,.6)"/>
+          <!-- head with long silver hair -->
+          <ellipse cx="55" cy="28" rx="10" ry="10" fill="rgba(220,255,250,.65)"/>
+          <!-- silver hair flowing long -->
+          <path d="M46,24 Q35,55 32,100 Q38,98 40,95 Q42,65 46,38" fill="rgba(220,255,250,.35)"/>
+          <path d="M64,24 Q75,55 78,100 Q72,98 70,95 Q68,65 64,38" fill="rgba(220,255,250,.35)"/>
+          <!-- body/robe -->
+          <path d="M46,37 Q55,43 64,37 L67,85 Q60,92 55,98 Q50,92 43,85Z" fill="rgba(100,220,210,.3)"/>
+          <!-- magic staff -->
+          <line x1="78" y1="20" x2="72" y2="110" stroke="rgba(200,255,250,.55)" stroke-width="2"/>
+          <circle cx="78" cy="20" r="5" fill="rgba(45,212,191,.6)"/>
+          <circle cx="78" cy="20" r="3" fill="rgba(200,255,250,.8)"/>
+          <!-- magic sparkles -->
+          <circle cx="30" cy="50" r="2" fill="rgba(45,212,191,.5)"/>
+          <circle cx="88" cy="45" r="1.5" fill="rgba(45,212,191,.4)"/>
+          <circle cx="25" cy="80" r="1" fill="rgba(45,212,191,.3)"/>
+          <circle cx="92" cy="70" r="2.5" fill="rgba(45,212,191,.35)"/>
+          <circle cx="20" cy="65" r="1.5" fill="rgba(100,255,240,.3)"/>
+          <defs><linearGradient id="rg4b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="rgba(2,15,12,0)"/><stop offset="100%" stop-color="#020F0C"/></linearGradient></defs>
+          <rect x="0" y="100" width="110" height="57" fill="url(#rg4b)"/>
+        </svg>
+      </div><div class="rgrad"></div></div>
       <div class="rbadge" style="background:linear-gradient(135deg,rgba(45,212,191,.85),rgba(20,184,166,.7))">2024</div><div class="rfav">✨</div>
       <div class="rinfo"><div class="rstars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div><div class="rtit">Frieren</div><div class="rnote">Te hace pensar en el tiempo y el amor</div></div>
     </div>
@@ -361,18 +472,25 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
 
 <!-- MUSIC PLAYER -->
 <div class="wrap sec player-sec" id="player">
-  <div class="sec-eyebrow" style="color:var(--lilac)"><i data-lucide="music-2"></i> OSTs favoritos</div>
-  <h2 class="sec-title">La playlist de Cami</h2>
-  <div class="player-card gc">
+  <div class="sec-eye" style="color:var(--lilac)"><i data-lucide="music-2"></i> OSTs favoritos</div>
+  <h2 class="sec-tit">La playlist de Cami</h2>
+  <div class="pcard gc">
     <div class="ph">
       <div class="pcover">
-        <div class="part"><i data-lucide="music-2"></i></div>
+        <div class="pdisc"><div class="pdisc-inner" id="discInner"><div class="pdisc-hole"><i data-lucide="music-2"></i></div></div></div>
         <div style="flex:1;min-width:0">
           <div class="ptrack" id="ptrack">Stay With Me</div>
           <div class="pfrom" id="pfrom">Chanyeol &amp; Punch · Goblin</div>
         </div>
       </div>
-      <canvas id="vizCanvas" height="44"></canvas>
+      <div class="eq-wrap" id="eqWrap">
+        <div class="eq-bar" style="height:8px"></div><div class="eq-bar" style="height:14px"></div>
+        <div class="eq-bar" style="height:6px"></div><div class="eq-bar" style="height:20px"></div>
+        <div class="eq-bar" style="height:10px"></div><div class="eq-bar" style="height:16px"></div>
+        <div class="eq-bar" style="height:8px"></div><div class="eq-bar" style="height:22px"></div>
+        <div class="eq-bar" style="height:12px"></div><div class="eq-bar" style="height:18px"></div>
+        <div class="eq-bar" style="height:7px"></div><div class="eq-bar" style="height:14px"></div>
+      </div>
       <div class="pctrl">
         <button class="ctrl" onclick="prevT()"><i data-lucide="skip-back"></i></button>
         <button class="ctrl-play" id="playBtn" onclick="togglePlay()"><i data-lucide="play" id="playIco"></i></button>
@@ -381,21 +499,18 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
       </div>
     </div>
     <div class="pprog">
-      <div class="pbar-wrap">
-        <div class="pbar-fill" id="pbarFill"></div>
-        <input type="range" class="pbar-input" id="pbarIn" min="0" max="100" value="0" oninput="seekTo(this.value)">
-      </div>
+      <div class="pbar-wrap"><div class="pbar-fill" id="pbarFill"></div><input type="range" class="pbar-input" id="pbarIn" min="0" max="100" value="0" oninput="seekTo(this.value)"></div>
       <div class="ptimes"><span id="tNow">0:00</span><span id="tTot">0:00</span></div>
     </div>
     <div class="tlist" id="tList"></div>
   </div>
-  <audio id="audioEl" crossorigin="anonymous"></audio>
+  <audio id="audioEl"></audio>
 </div>
 
 <!-- MOOD -->
 <div class="wrap sec mood-sec" id="mood">
-  <div class="sec-eyebrow" style="color:var(--lilac)"><i data-lucide="brain-circuit"></i> ¿Qué ver hoy?</div>
-  <h2 class="sec-title">Dime cómo<br>te sientes</h2>
+  <div class="sec-eye" style="color:var(--lilac)"><i data-lucide="brain-circuit"></i> ¿Qué ver hoy?</div>
+  <h2 class="sec-tit">Dime cómo<br>te sientes</h2>
   <div class="mgrid">
     <button class="mbtn" data-mood="llorar" onclick="pickMood(this)"><i data-lucide="cloud-rain" class="micon"></i><span class="mlbl">Llorar</span></button>
     <button class="mbtn" data-mood="emocion" onclick="pickMood(this)"><i data-lucide="zap" class="micon"></i><span class="mlbl">Emocionarse</span></button>
@@ -405,19 +520,16 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
     <button class="mbtn" data-mood="epico" onclick="pickMood(this)"><i data-lucide="flame" class="micon"></i><span class="mlbl">Épico</span></button>
   </div>
   <div class="mresult" id="mresult">
-    <div class="mcard gc">
-      <div class="mhead" id="mhead">CAMI RECOMIENDA</div>
-      <div id="mitems"></div>
-    </div>
+    <div class="mcard gc"><div class="mhead" id="mhead">CAMI RECOMIENDA</div><div id="mitems"></div></div>
   </div>
 </div>
 
 <!-- FEATURES -->
 <div class="wrap sec feat-sec">
-  <div class="sec-eyebrow" style="color:var(--teal2)"><i data-lucide="layout-grid"></i> En CamiVerse</div>
-  <h2 class="sec-title">Todo en un lugar</h2>
+  <div class="sec-eye" style="color:var(--teal2)"><i data-lucide="layout-grid"></i> En CamiVerse</div>
+  <h2 class="sec-tit">Todo en un lugar</h2>
   <div class="fgrid">
-    <a class="fcard" href="#player"><div class="fiw"><i data-lucide="music-2"></i></div><div class="fn">OSTs</div><div class="fd">Visualizador y 10 bandas sonoras</div></a>
+    <a class="fcard" href="#player"><div class="fiw"><i data-lucide="music-2"></i></div><div class="fn">OSTs</div><div class="fd">10 bandas sonoras con visualizador</div></a>
     <a class="fcard" href="#rec"><div class="fiw"><i data-lucide="clapperboard"></i></div><div class="fn">Favoritos</div><div class="fd">Las series que Cami recomienda</div></a>
     <a class="fcard" href="#miseries"><div class="fiw"><i data-lucide="bookmark-plus"></i></div><div class="fn">Mi lista</div><div class="fd">Agrega tus series y animes</div></a>
     <a class="fcard" href="#mood"><div class="fiw"><i data-lucide="brain-circuit"></i></div><div class="fn">¿Qué ver?</div><div class="fd">Recomendaciones por mood</div></a>
@@ -426,8 +538,8 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
 
 <!-- MI LISTA -->
 <div class="wrap sec lista-sec" id="miseries">
-  <div class="sec-eyebrow" style="color:var(--rose)"><i data-lucide="plus-circle"></i> Mi lista personal</div>
-  <h2 class="sec-title">Cami agrega<br>sus series</h2>
+  <div class="sec-eye" style="color:var(--rose)"><i data-lucide="plus-circle"></i> Mi lista personal</div>
+  <h2 class="sec-tit">Cami agrega<br>sus series</h2>
   <div class="aform-card gc aform">
     <div class="fg">
       <div class="fw"><div class="ficon"><i data-lucide="tv-2"></i></div><input id="ftit" type="text" placeholder="Nombre de la serie o película…" maxlength="60"></div>
@@ -437,15 +549,10 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
     <button class="abtn" onclick="addItem()"><i data-lucide="plus"></i> Agregar a mi lista</button>
   </div>
   <div class="mylist" id="myList">
-    <div class="empty gc" id="emptyMsg">
-      <i data-lucide="bookmark"></i>
-      <div class="empty-t">Lista vacía por ahora</div>
-      <div class="empty-s">¡Empieza con tu serie favorita! 🌸</div>
-    </div>
+    <div class="empty gc" id="emptyMsg"><i data-lucide="bookmark"></i><div class="empty-t">Lista vacía por ahora</div><div class="empty-s">¡Empieza con tu serie favorita! 🌸</div></div>
   </div>
 </div>
 
-<!-- FOOTER -->
 <footer>
   <div class="fline"></div>
   <div class="flogo"><span class="c1">Cami</span><span class="c2">Verse</span></div>
@@ -455,112 +562,48 @@ footer{padding:40px 20px 52px;text-align:center;position:relative;z-index:1}
 </footer>
 
 <script>
-/* ═══ INIT ═══ */
 lucide.createIcons();
-if(typeof gsap!=='undefined'){gsap.registerPlugin(ScrollTrigger);}
+if(typeof gsap!=='undefined')gsap.registerPlugin(ScrollTrigger);
 
-/* ═══ THEME ═══ */
 function toggleTheme(){
   var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
   document.documentElement.setAttribute('data-theme',t);
   localStorage.setItem('cv-th',t);
   lucide.createIcons();
-  buildBg();
 }
-(function(){var s=localStorage.getItem('cv-th');if(s&&s!=='light'){document.documentElement.setAttribute('data-theme',s);}})();
+(function(){var s=localStorage.getItem('cv-th');if(s&&s!=='light')document.documentElement.setAttribute('data-theme',s);})();
 function scroll2(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
 
-/* ═══ BG CANVAS ═══ */
-var bgCtx,bgW,bgH,bPts=[],bClouds=[];
-function buildBg(){
-  var c=document.getElementById('bgCanvas');
-  if(!c)return;
-  bgCtx=c.getContext('2d');
-  bgW=c.width=window.innerWidth;bgH=c.height=window.innerHeight;
-  bPts=[];
-  var isDark=document.documentElement.getAttribute('data-theme')==='dark';
-  var n=isDark?55:35;
-  for(var i=0;i<n;i++){
-    bPts.push({x:Math.random()*bgW,y:Math.random()*bgH,r:Math.random()*1.8+.4,
-      vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,
-      o:Math.random()*.5+.2,c:Math.random()<.5?'#EC4899':'#8B5CF6'});
-  }
-  bClouds=[
-    {x:-200,y:bgH*.07,w:220,s:.3,op:.5},
-    {x:bgW*.4,y:bgH*.12,w:160,s:.25,op:.3},
-    {x:-300,y:bgH*.03,w:280,s:.4,op:.28},
-    {x:bgW*.65,y:bgH*.8,w:180,s:.35,op:.22}
-  ];
-}
-function dCloud(ctx,x,y,w,op){
-  var isDark=document.documentElement.getAttribute('data-theme')==='dark';
-  ctx.save();ctx.globalAlpha=op;
-  ctx.fillStyle=isDark?'rgba(255,255,255,.04)':'rgba(255,255,255,.85)';
-  ctx.strokeStyle=isDark?'rgba(244,114,182,.07)':'rgba(236,72,153,.18)';
-  ctx.lineWidth=1;
-  var r=w*.12;
-  ctx.beginPath();
-  ctx.ellipse(x,y+r*1.8,w*.45,r*1.1,0,0,Math.PI*2);
-  ctx.ellipse(x-w*.2,y+r*1.5,r*2.2,r*1.3,0,0,Math.PI*2);
-  ctx.ellipse(x+w*.2,y+r*1.4,r*2,r*1.2,0,0,Math.PI*2);
-  ctx.fill();ctx.stroke();ctx.restore();
-}
-function animBg(){
-  if(!bgCtx)return;
-  bgCtx.clearRect(0,0,bgW,bgH);
-  bPts.forEach(function(p){
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<-5)p.x=bgW+5;if(p.x>bgW+5)p.x=-5;
-    if(p.y<-5)p.y=bgH+5;if(p.y>bgH+5)p.y=-5;
-    bgCtx.save();bgCtx.globalAlpha=p.o;bgCtx.fillStyle=p.c;
-    bgCtx.beginPath();bgCtx.arc(p.x,p.y,p.r,0,Math.PI*2);bgCtx.fill();bgCtx.restore();
-  });
-  bClouds.forEach(function(cl){
-    cl.x+=cl.s;if(cl.x>bgW+350)cl.x=-cl.w-50;
-    dCloud(bgCtx,cl.x+cl.w/2,cl.y,cl.w,cl.op);
-  });
-  requestAnimationFrame(animBg);
-}
-window.addEventListener('resize',function(){if(bgCtx){var c=document.getElementById('bgCanvas');bgW=c.width=window.innerWidth;bgH=c.height=window.innerHeight;}});
-buildBg();animBg();
-
-/* ═══ GSAP ANIMATIONS (progressive enhancement) ═══ */
+/* GSAP progressive enhancement */
 window.addEventListener('load',function(){
   if(typeof gsap==='undefined')return;
-  /* hero entrance */
   gsap.from('#avwrap',{y:36,opacity:0,duration:1.1,ease:'back.out(1.4)',delay:.1});
-  gsap.from('.eyebrow-pill',{y:18,opacity:0,duration:.7,delay:.4});
-  gsap.from('#htitle',{y:28,opacity:0,duration:1,ease:'back.out(1.4)',delay:.5});
-  gsap.from('.h-sub',{y:18,opacity:0,duration:.7,delay:.7});
-  gsap.from('.htag',{y:14,opacity:0,duration:.55,stagger:.07,delay:.85});
-  gsap.from('.hcta > *',{y:16,opacity:0,duration:.6,stagger:.1,delay:.98});
-  /* scroll animations */
-  document.querySelectorAll('.gc,.rcard,.fcard,.sec-eyebrow,.sec-title,.stats,.mgrid,.mood-sec').forEach(function(el,i){
-    gsap.from(el,{y:28,opacity:0,duration:.75,ease:'power2.out',delay:i*.02,
+  gsap.from('.h-eye',{y:16,opacity:0,duration:.7,delay:.4});
+  gsap.from('#htit',{y:28,opacity:0,duration:1,ease:'back.out(1.4)',delay:.5});
+  gsap.from('.h-sub',{y:16,opacity:0,duration:.7,delay:.7});
+  gsap.from('.htag',{y:12,opacity:0,duration:.5,stagger:.07,delay:.85});
+  gsap.from('.hcta > *',{y:14,opacity:0,duration:.6,stagger:.1,delay:.98});
+  document.querySelectorAll('.gc,.rcard,.fcard,.sec-eye,.sec-tit,.stats,.mgrid').forEach(function(el){
+    gsap.from(el,{y:24,opacity:0,duration:.7,ease:'power2.out',
       scrollTrigger:{trigger:el,start:'top 90%',toggleActions:'play none none none'}});
   });
-  /* count-up */
   document.querySelectorAll('[data-count]').forEach(function(el){
     var end=parseInt(el.getAttribute('data-count'));
-    var st=ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
-      var obj={v:0};
-      gsap.to(obj,{v:end,duration:end>100?1.8:1.0,ease:'power1.out',
-        onUpdate:function(){el.textContent=Math.round(obj.v);}});
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){
+      var o={v:0};gsap.to(o,{v:end,duration:end>100?1.8:1,ease:'power1.out',onUpdate:function(){el.textContent=Math.round(o.v);}});
     }});
   });
   /* 3D tilt cards */
   document.querySelectorAll('.rcard').forEach(function(card){
     card.addEventListener('mousemove',function(e){
-      var r=card.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-.5;
-      var y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform='scale(1.04) translateY(-5px) rotateY('+(x*8)+'deg) rotateX('+(-y*6)+'deg)';
+      var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='scale(1.04) translateY(-6px) rotateY('+(x*8)+'deg) rotateX('+(-y*6)+'deg)';
     });
     card.addEventListener('mouseleave',function(){card.style.transform='';});
   });
 });
 
-/* ═══ MUSIC PLAYER ═══ */
+/* MUSIC PLAYER */
 var TRACKS=[
   {name:'Stay With Me',from:'Chanyeol & Punch · Goblin',file:'music/01.wav'},
   {name:'My Destiny',from:'Lyn · My Love from the Star',file:'music/02.wav'},
@@ -573,45 +616,9 @@ var TRACKS=[
   {name:'Spring Day',from:'BTS · You Never Walk Alone',file:'music/09.wav'},
   {name:'Through the Night',from:'IU · Palette',file:'music/10.wav'}
 ];
-var audio=document.getElementById('audioEl');
-var curIdx=0,isPlaying=false,rep=false,audioCtx=null,analyser=null,vizRaf=null;
-
-function setupAudio(){
-  if(audioCtx)return;
-  try{
-    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-    analyser=audioCtx.createAnalyser();analyser.fftSize=64;
-    var src=audioCtx.createMediaElementSource(audio);
-    src.connect(analyser);analyser.connect(audioCtx.destination);
-  }catch(e){}
-}
-/* viz */
-(function startViz(){
-  var c=document.getElementById('vizCanvas');if(!c)return;
-  var ctx2=c.getContext('2d');
-  function frame(){
-    requestAnimationFrame(frame);
-    c.width=c.offsetWidth*(window.devicePixelRatio||1)||c.offsetWidth;
-    var W=c.width,H=c.height;
-    ctx2.clearRect(0,0,W,H);
-    var n=26;
-    if(!analyser||!isPlaying){
-      for(var i=0;i<n;i++){var h=4+Math.sin(Date.now()/650+i*.4)*5;var x=(W/n)*i+(W/n)*.15,bw=(W/n)*.7;ctx2.fillStyle='rgba(236,72,153,.16)';ctx2.beginPath();if(ctx2.roundRect)ctx2.roundRect(x,H/2-h/2,bw,h,2);else ctx2.rect(x,H/2-h/2,bw,h);ctx2.fill();}
-      return;
-    }
-    var data=new Uint8Array(analyser.frequencyBinCount);
-    analyser.getByteFrequencyData(data);
-    var n2=Math.min(data.length,26);
-    for(var j=0;j<n2;j++){
-      var val=data[j]/255,bh=Math.max(3,val*(H*.9));
-      var x2=(W/n2)*j+(W/n2)*.1,bw2=(W/n2)*.8;
-      var g=ctx2.createLinearGradient(0,H,0,H-bh);g.addColorStop(0,'rgba(236,72,153,.95)');g.addColorStop(1,'rgba(139,92,246,.75)');
-      ctx2.fillStyle=g;ctx2.beginPath();if(ctx2.roundRect)ctx2.roundRect(x2,H-bh,bw2,bh,2);else ctx2.rect(x2,H-bh,bw2,bh);ctx2.fill();
-    }
-  }
-  frame();
-})();
-
+var audio=document.getElementById('audioEl'),curIdx=0,isPlaying=false,rep=false;
+function setEq(on){var eq=document.getElementById('eqWrap');if(eq){if(on)eq.classList.add('playing');else eq.classList.remove('playing');}}
+function setDisc(on){var d=document.getElementById('discInner');if(d){if(on)d.classList.add('spinning');else d.classList.remove('spinning');}}
 function renderTracks(){
   var c=document.getElementById('tList');c.innerHTML='';
   TRACKS.forEach(function(t,i){
@@ -631,14 +638,17 @@ function loadTrack(i){
   renderTracks();
 }
 function doPlay(){
-  setupAudio();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
   audio.play().then(function(){
-    isPlaying=true;
+    isPlaying=true;setEq(true);setDisc(true);
     document.getElementById('playIco').setAttribute('data-lucide','pause');
     lucide.createIcons();renderTracks();
   }).catch(function(){});
 }
-function doPause(){audio.pause();isPlaying=false;document.getElementById('playIco').setAttribute('data-lucide','play');lucide.createIcons();renderTracks();}
+function doPause(){
+  audio.pause();isPlaying=false;setEq(false);setDisc(false);
+  document.getElementById('playIco').setAttribute('data-lucide','play');
+  lucide.createIcons();renderTracks();
+}
 function togglePlay(){if(isPlaying)doPause();else{if(!audio.src||audio.src===window.location.href)loadTrack(0);doPlay();}}
 function prevT(){loadTrack((curIdx-1+TRACKS.length)%TRACKS.length);if(isPlaying)doPlay();}
 function nextT(){loadTrack((curIdx+1)%TRACKS.length);if(isPlaying)doPlay();}
@@ -656,7 +666,7 @@ audio.addEventListener('loadedmetadata',function(){document.getElementById('tTot
 audio.addEventListener('ended',function(){if(rep)doPlay();else nextT();});
 loadTrack(0);
 
-/* ═══ MOOD ═══ */
+/* MOOD */
 var MOODS={
   llorar:{label:'Para que llores bonito 🌧️',items:[{ico:'heart',t:'Lovely Runner',d:'Vas a llorar de amor y de angustia'},{ico:'music',t:'Your Lie in April',d:'El anime que destruye corazones'},{ico:'ghost',t:'Goblin',d:'La escena final te rompe el alma'}]},
   emocion:{label:'Para que te emociones ⚡',items:[{ico:'sword',t:'Demon Slayer',d:'Acción pura que te pone la piel de gallina'},{ico:'trending-up',t:'Solo Leveling',d:'El despertar más épico del anime'},{ico:'mountain',t:'Attack on Titan',d:'Te cambia la perspectiva de todo'}]},
@@ -680,7 +690,7 @@ function pickMood(btn){
   lucide.createIcons();
 }
 
-/* ═══ MI LISTA ═══ */
+/* MI LISTA */
 var TD={'k-drama':{i:'🌸',l:'K-Drama'},'anime':{i:'⚔️',l:'Anime'},'k-pop':{i:'🎵',l:'K-Pop'},'pelicula':{i:'🎬',l:'Película'},'otro':{i:'✨',l:'Otro'}};
 function loadList(){try{return JSON.parse(localStorage.getItem('cv-list')||'[]');}catch(e){return[];}}
 function saveList(l){localStorage.setItem('cv-list',JSON.stringify(l));}
